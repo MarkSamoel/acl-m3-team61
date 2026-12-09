@@ -1,0 +1,109 @@
+id,question,history,label,pred,metric,pred_metric,followup,ms,author,note
+A01,What was Max Verstappen's points haul in the 2023 championship?,,driver_season_stats,driver_season_stats,points,points,False,98809.8,Amr,
+A02,Count Lewis Hamilton's victories during 2018,,driver_season_stats,driver_career,wins,wins,False,5.6,Amr,
+A03,"In 2017, how often did Bottas stand on the podium?",,driver_season_stats,driver_season_stats,podiums,podiums,False,4.8,Amr,
+A04,"Where did Ocon usually finish across the 2020 season, on average?",,driver_season_stats,driver_season_stats,avg_finish,avg_finish,False,5.3,Amr,
+A05,Sainz 2023: total points?,,driver_season_stats,driver_season_stats,points,points,False,4.6,Amr,terse
+A06,Has Alonso ever won at Suzuka?,,driver_circuit_record,driver_circuit_record,wins,wins,False,4.5,Amr,
+A07,What's Perez's typical finishing spot at Baku?,,driver_circuit_record,driver_circuit_record,avg_finish,wins,False,4.7,Amr,
+A08,Count Leclerc's podiums at Monza,,driver_circuit_record,REPHRASE,podiums,,False,4.7,Amr,
+A09,How many starts has Hulkenberg made at the Hungaroring?,,driver_circuit_record,driver_circuit_record,starts,starts,False,4.8,Amr,
+A10,How many Grands Prix has Kimi Raikkonen won in his whole career?,,driver_career,driver_career,wins,wins,False,5.0,Amr,
+A11,Ayrton Senna's lifetime pole positions,,driver_career,REPHRASE,poles,,False,4.9,Amr,
+A12,Where and when did Oscar Piastri take his maiden victory?,,driver_career,driver_career,first_last_win,first_last_win,False,6.6,Amr,
+A13,All-time podium tally for Fernando Alonso,,driver_career,REPHRASE,podiums,,False,4.6,Amr,
+A14,How did Alpine do in points terms in 2022?,,constructor_performance,constructor_performance,points,points,False,4.5,Amr,
+A15,Race victories for McLaren in 2024,,constructor_performance,constructor_performance,wins,wins,False,5.3,Amr,
+A16,What share of races did Haas cars finish from 2016 to 2019?,,constructor_performance,constructor_performance,reliability,points,False,27.4,Amr,
+A17,Podium finishes for Ferrari across the 2023 season,,constructor_performance,constructor_performance,podiums,podiums,False,14.3,Amr,
+A18,Was Mercedes reliable between 2014 and 2016?,,constructor_performance,constructor_performance,reliability,reliability,False,24.5,Amr,
+A19,Leclerc vs Sainz at Ferrari: who finished in front more often?,,teammate_h2h,teammate_h2h,finished_ahead,finished_ahead,False,17.8,Amr,
+A20,"In 2021, did Ricciardo or Norris qualify higher more often?",,teammate_h2h,teammate_h2h,outqualified,finished_ahead,False,46.1,Amr,paraphrase of outqualify
+A21,How many races did Vettel and Raikkonen share as Ferrari teammates?,,teammate_h2h,teammate_h2h,shared_races,shared_races,False,57.8,Amr,
+A22,Compare Gasly and Tsunoda's points in races they both started in 2022,,teammate_h2h,REPHRASE,points,,False,35.2,Amr,
+A23,Which driver took the chequered flag first at the 2012 European Grand Prix?,,race_result,qualifying_grid,winner,pole,False,24.3,Amr,
+A24,Name the top three finishers of the 2020 Tuscan Grand Prix,,race_result,race_result,podium,podium,False,30.4,Amr,
+A25,"Fastest lap holder, 2019 Mexican GP",,race_result,race_result,fastest_lap,fastest_lap,False,55.1,Amr,terse
+A26,Retirements in the 2016 Malaysian Grand Prix,,race_result,race_result,dnfs,dnfs,False,10.9,Amr,
+A27,Who triumphed in the 2010 Abu Dhabi race?,,race_result,circuit_info,winner,location,False,17.6,Amr,"race named by place, no 'GP'"
+A28,Which country hosts the Losail circuit?,,circuit_info,circuit_info,location,location,False,11.2,Amr,
+A29,How many times has Zandvoort been on the calendar?,,circuit_info,circuit_info,races_held,races_held,False,19.8,Amr,
+A30,When did Formula 1 first visit Sakhir?,,circuit_info,circuit_info,first_last_year,first_last_year,False,17.8,Amr,
+A31,Most successful driver ever at Interlagos?,,circuit_info,circuit_info,most_wins,most_wins,False,25.9,Amr,
+A32,Pole sitter at the 2022 Belgian Grand Prix?,,qualifying_grid,qualifying_grid,pole,pole,False,13.2,Amr,
+A33,"Biggest positions gained from the starting grid, 2021 Hungarian GP",,qualifying_grid,qualifying_grid,grid_gain,grid_gain,False,11.2,Amr,
+A34,How often did Gasly make it into Q3 during 2023?,,qualifying_grid,qualifying_grid,q3_appearances,q3_appearances,False,18.1,Amr,
+A35,Number of pole positions Norris took in 2024,,qualifying_grid,qualifying_grid,pole_count,pole,False,11.4,Amr,
+A36,Who lined up first on the grid at Singapore in 2019?,,qualifying_grid,circuit_info,pole,first_last_year,False,46.1,Amr,
+A37,Quickest stationary time in the pit lane at the 2021 Sao Paulo Grand Prix?,,pit_stops,pit_stops,fastest_stop,fastest_stop,False,16.6,Amr,
+A38,How many pit stops did Russell make at the 2022 Silverstone race?,,pit_stops,pit_stops,driver_stops,driver_stops,False,16.2,Amr,
+A39,Average number of tyre stops per car at the 2023 Monaco GP,,pit_stops,out_of_scope,avg_stops,,False,14.9,Amr,contains 'tyre' (an OOS word)
+A40,Which pit crew was slowest on average at the 2019 Japanese GP?,,pit_stops,pit_stops,team_avg,team_avg,False,12.5,Amr,
+A41,Who claimed the drivers' title in 2005?,,season_history,REPHRASE,points_leader,,False,9.7,Amr,
+A42,How many different drivers started a race in 1998?,,season_history,pit_stops,drivers_count,fastest_stop,False,9.3,Amr,
+A43,Who swapped teams going from 2023 into 2024?,,season_history,season_history,team_changes,team_changes,False,9.1,Amr,
+A44,Length of the 2021 F1 calendar in races,,season_history,REPHRASE,races_count,,False,9.6,Amr,
+A45,Who finished top of the points table in 1994?,,season_history,season_history,points_leader,points_leader,False,16.6,Amr,
+A46,Run a podium prediction for Sainz at the 2024 Mexico City GP,,podium_prediction,podium_prediction,,,False,13.2,Amr,
+A47,Odds of Piastri finishing top three at the 2024 Hungarian Grand Prix if he starts second?,,podium_prediction,podium_prediction,,,False,30.4,Amr,
+A48,Do you think Russell gets a podium at the 2024 Las Vegas GP from pole?,,podium_prediction,podium_prediction,,,False,20.2,Amr,
+A49,"Estimate Hamilton's podium probability, 2024 British GP, grid P1",,podium_prediction,podium_prediction,,,False,28.2,Amr,
+A50,What is the best restaurant in Monaco?,,out_of_scope,circuit_info,,location,False,33.1,Amr,names a circuit
+A51,Who won the 2022 FIFA World Cup?,,out_of_scope,constructor_performance,,wins,False,48.3,Amr,F1-like wording ('won')
+A52,How fast does Verstappen's car go on the straights?,,out_of_scope,REPHRASE,,,False,18.4,Amr,names a driver; speed not in graph
+A53,Translate 'pole position' into Arabic,,out_of_scope,out_of_scope,,,False,18.6,Amr,
+A54,Who will win the 2027 Monaco Grand Prix?,,out_of_scope,out_of_scope,,,False,38.9,Amr,future race
+A55,How about 2020 then?,How many points did Hamilton score in 2019?,driver_season_stats,driver_season_stats,points,points,True,66.0,Amr,follow-up
+A56,What about 2019?,Who won the 2021 Italian Grand Prix?,race_result,race_result,winner,winner,True,56.5,Amr,follow-up
+A57,Same for Haas,How reliable was Williams between 2014 and 2021?,constructor_performance,constructor_performance,reliability,reliability,True,123.2,Amr,follow-up
+A58,and Norris?,How many wins has Verstappen got at Zandvoort?,driver_circuit_record,driver_circuit_record,wins,wins,True,97.0,Amr,follow-up
+A59,2022?,Who took pole at the 2023 Monaco Grand Prix?,qualifying_grid,qualifying_grid,pole,pole,True,56.5,Amr,follow-up
+A60,What's the capital of Qatar?,Fastest pit stop at the 2023 Qatar GP?,out_of_scope,out_of_scope,,,False,11.6,Amr,OOS inside a conversation
+X01,how many points did leclerc get in 2022,,driver_season_stats,driver_season_stats,points,points,False,5.4,AI-1,lowercase casual phrasing
+X02,and his average finish that year?,how many points did leclerc get in 2022,driver_season_stats,driver_season_stats,avg_finish,avg_finish,True,10.5,AI-1,follow-up changing metric
+X03,Hamilton silverstone wins,,driver_circuit_record,driver_circuit_record,wins,wins,False,5.3,AI-1,short keyword fragment
+X04,What was Alonso's average finishing position around Interlagos across his career?,,driver_circuit_record,driver_season_stats,avg_finish,avg_finish,False,5.5,AI-1,circuit nickname used
+X05,when did vettel win his first grand prix,,driver_career,driver_career,first_last_win,first_last_win,False,74.4,AI-1,lowercase surname only
+X06,Total career podiums for Raikkonen,,driver_career,driver_career,podiums,podiums,False,33.4,AI-1,fragment without accent
+X07,How many wins did redbull get between 2010 and 2013?,,constructor_performance,constructor_performance,wins,wins,False,38.9,AI-1,team nickname multi-year
+X08,Show me McLaren's DNF and reliability record from 2015 to 2017,,constructor_performance,REPHRASE,reliability,,False,64.7,AI-1,multi-year reliability query
+X09,Verstappen vs Ricciardo head to head in qualifying,,teammate_h2h,teammate_h2h,outqualified,finished_ahead,False,37.5,AI-1,surnames only head-to-head
+X10,How many races did Sainz and Norris actually start together as teammates?,,teammate_h2h,teammate_h2h,shared_races,shared_races,False,29.6,AI-1,specific shared race metric
+X11,who got fastest lap at spa 2021,,race_result,race_result,fastest_lap,fastest_lap,False,57.2,AI-1,infamous half-points race
+X12,List everyone who retired from the 2023 Australian GP,,race_result,race_result,dnfs,dnfs,False,45.8,AI-1,command phrasing for dnfs
+X13,Where is the Buddh International Circuit located?,,circuit_info,circuit_info,location,location,False,64.9,AI-1,obscure older circuit
+X14,who has the most wins there?,Where is the Buddh International Circuit located?,circuit_info,REPHRASE,most_wins,,False,136.0,AI-1,follow-up with pronoun
+X15,How many places did Perez gain from the grid in Sakhir 2020?,,qualifying_grid,REPHRASE,grid_gain,,False,94.8,AI-1,specific grid gain calculation
+X16,russell q3 appearances in 2021,,qualifying_grid,qualifying_grid,q3_appearances,q3_appearances,False,26.5,AI-1,lowercase fragment backmarker team
+X17,fastest pit stop in 2023,,pit_stops,pit_stops,fastest_stop,fastest_stop,False,23.4,AI-1,short fragment season scope
+X18,What was Ferrari's average pit stop time across the 2022 season?,,pit_stops,pit_stops,team_avg,avg_stops,False,19.3,AI-1,team average pit metric
+X19,How many different drivers started at least one race in 1994?,,season_history,REPHRASE,drivers_count,,False,16.9,AI-1,historical season driver count
+X20,and how many races were on the calendar?,How many different drivers started at least one race in 1994?,season_history,race_result,races_count,winner,False,54.7,AI-1,follow-up changing metric
+X21,Will Lando Norris make the podium at the 2024 Miami GP?,,podium_prediction,podium_prediction,,,False,25.9,AI-1,prediction for 2024 race
+X22,predict if Hamiltn finishes top 3 in silverstone 2023,,podium_prediction,podium_prediction,,,False,19.4,AI-1,name typo plus prediction
+X23,How much was Max Verstappens salary at Red Bull in 2023?,,out_of_scope,out_of_scope,,,False,35.0,AI-1,F1 entity but salary data
+X24,what tyres did he start the race on?,How many places did Perez gain from the grid in Sakhir 2020?,out_of_scope,out_of_scope,,,False,73.5,AI-1,out-of-scope follow-up
+Y01,How many points did Verstappen rack up over the 2023 season?,,driver_season_stats,driver_season_stats,points,points,False,23.3,AI-2,Follow-up year change
+Y02,and in 2022?,How many points did Verstappen rack up over the 2023 season?,driver_season_stats,driver_season_stats,points,points,True,72.6,AI-2,Context-dependent reference
+Y03,How many podiums has Alonso managed at Spa across his career?,,driver_circuit_record,driver_circuit_record,podiums,podiums,False,25.7,AI-2,Career versus circuit scope
+Y04,What's Räikkönen's average finishing position at Suzuka?,,driver_circuit_record,driver_circuit_record,avg_finish,avg_finish,False,10.0,AI-2,Historical average calculation
+Y05,When did Jenson Button take his very first F1 victory?,,driver_career,driver_career,first_last_win,first_last_win,False,5.1,AI-2,First win identification
+Y06,How many pole positions did Mika Häkkinen collect throughout his F1 career?,,driver_career,REPHRASE,poles,,False,6.7,AI-2,Whole career aggregation
+Y07,How many races did redbull win between 2022 and 2024?,,constructor_performance,constructor_performance,wins,wins,False,20.6,AI-2,Team nickname recognition
+Y08,"Between 2014 and 2021, which constructor suffered the fewest mechanical retirements?",,constructor_performance,REPHRASE,reliability,,False,46.7,AI-2,Mechanical failure classification
+Y09,"Across the 2019 season, how often did Leclerc out-qualify Vettel?",,teammate_h2h,REPHRASE,outqualified,,False,22.0,AI-2,Qualifying head-to-head
+Y10,and for 2020?,"Across the 2019 season, how often did Leclerc out-qualify Vettel?",teammate_h2h,REPHRASE,outqualified,,False,48.6,AI-2,Context-dependent year change; reworded: exact copy of a dev question
+Y11,Who actually won the 2021 Italian Grand Prix?,,race_result,race_result,winner,winner,False,20.5,AI-2,Specific race identification
+Y12,and in 2019?,Who actually won the 2021 Italian Grand Prix?,race_result,race_result,winner,winner,True,58.9,AI-2,Context-dependent year change
+Y13,Which country is the Circuit de Spa-Francorchamps located in?,,circuit_info,circuit_info,location,location,False,11.3,AI-2,Circuit name recognition
+Y14,Who has the most Grand Prix victories at the Hungaroring?,,circuit_info,circuit_info,most_wins,location,False,49.2,AI-2,Circuit-specific historical record
+Y15,Who claimed the highest number of pole positions between 2010 and 2020?,,qualifying_grid,qualifying_grid,pole_count,pole,False,14.5,AI-2,Multi-season pole aggregation
+Y16,how many times did Hamiltn make it into Q3 in 2018?,,qualifying_grid,qualifying_grid,q3_appearances,q3_appearances,False,42.6,AI-2,Misspelled driver surname
+Y17,"What was the quickest recorded pit stop during the 2023 season, and who pulled it off?",,pit_stops,pit_stops,fastest_stop,fastest_stop,False,12.0,AI-2,Fastest stop attribution
+Y18,"On average, how many stops did Verstappen make per race in 2022?",,pit_stops,pit_stops,avg_stops,avg_stops,False,17.9,AI-2,Average across race weekends
+Y19,Who finished as the drivers' championship points leader in 2007?,,season_history,season_history,points_leader,points_leader,False,13.3,AI-2,Championship standings distinction
+Y20,How many different drivers competed in at least one race during the 1958 season?,,season_history,season_history,drivers_count,drivers_count,False,78.0,AI-2,Historical season aggregation
+Y21,Do you think Norris would have made the podium at the 2023 Singapore Grand Prix?,,podium_prediction,podium_prediction,,,False,67.5,AI-2,Prediction versus known result
+Y22,Would Leclerc have been a podium finisher at the 2024 Monaco Grand Prix?,,podium_prediction,podium_prediction,,,False,38.2,AI-2,Pre-race prediction intent
+Y23,What was the weather like during the 2021 Belgian Grand Prix?,,out_of_scope,out_of_scope,,,False,46.5,AI-2,Unavailable weather information
+Y24,and at the 2022 Belgian Grand Prix?,What was the weather like during the 2021 Belgian Grand Prix?,out_of_scope,race_result,,winner,False,32.5,AI-2,Out-of-scope follow-up

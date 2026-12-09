@@ -1,0 +1,127 @@
+# examples.yaml - TRAINING phrasings for the embedding classifier (brief §1.a: "embed the
+# example phrasings of each intent once"). They are embedded once and cached.
+# Rule: never copy these into eval/intent_set.csv (the labelled set must be phrased differently).
+# Entities vary on purpose so the model learns the question shape, not a specific name.
+
+driver_season_stats:
+  - How many points did Sainz collect in 2021?
+  - Number of race wins for Rosberg in 2016
+  - How many times did Button finish on the podium in 2009?
+  - What was Bottas's average finishing position in 2018?
+  - Give me Raikkonen's season points total for 2007
+  - How good was Vettel's 2013 season in terms of wins?
+  - Perez podium count for the 2022 season
+  - Tell me how many points Alonso scored in 2012
+  - What did Hamilton achieve in the 2014 season?
+
+driver_circuit_record:
+  - How many times has Senna won at Monaco?
+  - Verstappen's record at Zandvoort
+  - What is Leclerc's average finish at Baku?
+  - How many podiums does Alonso have at the Hungaroring?
+  - How often has Ricciardo raced at Singapore?
+  - Has Russell ever won at Silverstone?
+  - Schumacher's wins at Suzuka before 2005
+  - How does Sainz usually perform at Barcelona?
+
+driver_career:
+  - How many Grand Prix wins does Vettel have in total?
+  - What is Senna's all-time pole position count?
+  - How many career podiums has Bottas scored?
+  - When did Norris win his first race?
+  - Total victories for Alain Prost over his career
+  - Which race was Hamilton's maiden victory?
+  - How many poles did Michael Schumacher take in his whole career?
+  - Ricciardo's overall number of podiums
+
+constructor_performance:
+  - How many points did McLaren score in 2021?
+  - How dependable was Haas between 2016 and 2020?
+  - How many wins did Mercedes get in 2019?
+  - Number of podiums for Aston Martin in 2023
+  - What was Renault's retirement rate from 2010 to 2015?
+  - How often did Sauber cars finish races in 2018?
+  - Ferrari's constructor points in 2004
+  - How many races did Williams win in 1997?
+
+teammate_h2h:
+  - Did Vettel or Webber finish ahead more often at Red Bull?
+  - Compare Leclerc and Sainz as teammates
+  - Who outqualified whom between Norris and Piastri in 2023?
+  - How many races were Rosberg and Hamilton teammates?
+  - Alonso versus Hamilton at McLaren in 2007
+  - Who scored more points in shared races, Bottas or Russell?
+  - Head to head between Perez and Verstappen
+  - Was Gasly better than Ocon at Alpine?
+
+race_result:
+  - Who won the 2008 Brazilian Grand Prix?
+  - Give me the podium of the 2021 Saudi Arabian GP
+  - Who finished in the top three at the 2016 Spanish Grand Prix?
+  - Which driver set the fastest lap in the 2020 Turkish GP?
+  - How many cars did not finish the 2011 Canadian Grand Prix?
+  - Winner of the 2005 United States Grand Prix
+  - What happened at the 2021 Hungarian GP, who won?
+  - List the retirements from the 2018 Azerbaijan Grand Prix
+
+circuit_info:
+  - In which country is the Hungaroring?
+  - How many Grands Prix have been held at Imola?
+  - When was the first race at the Circuit of the Americas?
+  - Which driver has won the most at Silverstone?
+  - What city is Interlagos in?
+  - When did Formula 1 last race at Hockenheim?
+  - Tell me about the Jeddah track
+  - How many times has Spa hosted a Grand Prix?
+
+qualifying_grid:
+  - Who started on pole for the 2019 Austrian Grand Prix?
+  - Who made the biggest climb from grid to finish at the 2022 Brazilian GP?
+  - How many times did Russell reach Q3 in 2021?
+  - How many pole positions did Leclerc take in 2022?
+  - Who qualified first at the 2018 Singapore Grand Prix?
+  - Which driver gained the most positions in the 2016 Chinese GP?
+  - Number of poles for Hamilton in 2015
+  - Who was on the front row at the 2023 Las Vegas Grand Prix?
+
+pit_stops:
+  - What was the quickest pit stop of the 2019 Brazilian Grand Prix?
+  - How many stops did Hamilton make in the 2021 Abu Dhabi GP?
+  - Average stops per driver in the 2022 British Grand Prix
+  - Which constructor had the slowest pit crew at the 2020 Italian GP?
+  - Shortest stationary time in the pits at the 2023 Dutch Grand Prix
+  - How many times did Verstappen pit at the 2021 Spanish GP?
+  - Which team was fastest in the pit lane at the 2018 German Grand Prix?
+  - Mean number of pit stops at the 2017 Monaco GP
+
+season_history:
+  - Who won the 2009 drivers' championship?
+  - Who led the points table in 1998?
+  - How many different drivers took part in the 2015 season?
+  - Which drivers moved to a new team between 2018 and 2019?
+  - How many Grands Prix were on the 2019 calendar?
+  - Who scored the most points in the 2012 season?
+  - List the team switches from 2021 to 2022
+  - How many rounds did the 2020 season have?
+
+podium_prediction:
+  - Predict whether Piastri finishes on the podium at the 2024 Italian Grand Prix
+  - What is the probability that Sainz gets a podium in Australia 2024?
+  - Will Russell finish in the top three at the 2023 British GP?
+  - Estimate Alonso's podium chances at the 2023 Monaco GP starting from P2
+  - Run the podium model for Hamilton at Silverstone 2024
+  - Is Perez likely to make the podium at the 2022 Saudi Arabian Grand Prix?
+  - Podium prediction for Leclerc, qualified 4th, 2024 Belgian GP
+  - How likely is a top three for Norris starting fifth in Austin 2024?
+
+out_of_scope:
+  - What will the weather be like at the next race?
+  - How much money does a Formula 1 driver earn?
+  - Who is the best tennis player of all time?
+  - Recommend me a good pasta recipe
+  - What tyres did Ferrari use in the last stint?
+  - Who will be champion in 2030?
+  - What is the top speed of a Formula 1 car?
+  - Tell me a funny joke
+  - What is the stock price of Ferrari?
+  - What were the sprint race results last weekend?

@@ -1,0 +1,10 @@
+{
+  "tau": 0.2,
+  "delta": 0.02,
+  "dev_correct": 51,
+  "dev_wrong": 5,
+  "dev_rephrase": 4,
+  "dev_n": 60,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "wrong_penalty": 1.5
+}

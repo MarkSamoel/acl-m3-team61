@@ -1,0 +1,41 @@
+intent,metric,question,status,rows,result
+driver_season_stats,points,How many points did Norris score in 2023?,OK,1,Lando Norris scored 184.0 points in 22 races in 2023.
+driver_season_stats,wins,How many races did Verstappen win in 2022?,OK,1,Max Verstappen won 15 of 22 races in 2022.
+driver_season_stats,podiums,How many podiums did Leclerc get in 2022?,OK,1,Charles Leclerc had 11 podiums in 22 races in 2022.
+driver_season_stats,avg_finish,What was Russell's average finishing position in 2023?,OK,1,George Russell averaged P6.63 over 19 classified finishes (22 races) in 2023; best finish P3.
+driver_circuit_record,wins,How many wins did Hamilton have at Silverstone before 2020?,OK,1,"Lewis Hamilton won 6 times at Silverstone Circuit in 13 starts (2008, 2014, 2015, 2016, 2017, 2019)."
+driver_circuit_record,podiums,How many podiums has Alonso got at Monaco?,OK,1,Fernando Alonso reached the podium 5 times at Circuit de Monaco in 20 starts.
+driver_circuit_record,starts,How many times has Vettel raced at Suzuka?,OK,1,"Sebastian Vettel raced 12 times at Suzuka Circuit, from 2009 to 2022."
+driver_circuit_record,avg_finish,What is Bottas's average finish at Monza?,OK,1,Valtteri Bottas averaged P6.92 at Autodromo Nazionale di Monza over 12 classified finishes (12 starts); best P2.
+driver_career,wins,How many career wins does Fernando Alonso have?,OK,1,Fernando Alonso won 32 races from 404 starts (2001-2024).
+driver_career,poles,How many pole positions did Ayrton Senna get in his career?,OK,1,Ayrton Senna started from P1 on the grid 65 times in 162 starts.
+driver_career,podiums,How many podiums did Kimi Raikkonen score in his career?,OK,1,Kimi Räikkönen finished on the podium 103 times in 352 starts.
+driver_career,first_last_win,When was Sebastian Vettel's first and last win?,OK graph,2,"Sebastian Vettel has 53 wins: the first at the 2008 Italian Grand Prix, the most recent at the 2019 Singapore Grand Prix."
+constructor_performance,points,How many points did Ferrari score in 2022?,OK,1,Ferrari scored 519.0 points in 22 races (2022-2022).
+constructor_performance,wins,How many races did Mercedes win between 2014 and 2020?,OK,1,Mercedes won 102 of 138 races (2014-2020).
+constructor_performance,reliability,How reliable was Williams between 2014 and 2021?,OK,1,"Williams (2014-2021): 318 starts, 275 classified finishes (86.5%), 22 technical retirements (6.9%) and 21 other retirements."
+constructor_performance,podiums,How many podiums did McLaren get in 2024?,OK,1,McLaren scored 21 podiums in 24 races (2024-2024).
+teammate_h2h,finished_ahead,"Who finished ahead more often, Norris or Ricciardo at McLaren?",OK,1,"In 44 races as teammates (McLaren, 2021-2022), Lando Norris finished ahead 32 times and Daniel Ricciardo 12 times."
+teammate_h2h,outqualified,"Who outqualified who more, Hamilton or Bottas?",OK,1,"In 100 qualifying sessions as teammates, Lewis Hamilton out-qualified Valtteri Bottas 70 times, and Valtteri Bottas won 30."
+teammate_h2h,shared_races,How many races were Leclerc and Sainz teammates?,OK,1,"Charles Leclerc and Carlos Sainz were teammates in 89 races (Ferrari; seasons 2021, 2022, 2023, 2024)."
+teammate_h2h,points,Compare points scored by Max Verstappen and Perez as teammates,OK,1,"As teammates (90 races), Max Verstappen scored 1750.5 points and Sergio Pérez 879.0."
+race_result,winner,Who won the 2019 German Grand Prix?,OK graph,1,"Max Verstappen (Red Bull) won the 2019 German Grand Prix, starting from P2."
+race_result,podium,Who was on the podium at the 2021 Abu Dhabi Grand Prix?,OK graph,3,2021 Abu Dhabi Grand Prix podium: P1 Max Verstappen (Red Bull); P2 Lewis Hamilton (Mercedes); P3 Carlos Sainz (Ferrari).
+race_result,fastest_lap,Who set the fastest lap at the 2023 British Grand Prix?,OK graph,1,Max Verstappen (Red Bull) set the fastest lap of the 2023 British Grand Prix: 1:30.275 on lap 42.
+race_result,dnfs,Who retired from the 2022 Bahrain Grand Prix?,OK graph,1,"1 driver did not finish the 2022 Bahrain Grand Prix: Pierre Gasly (Power Unit, lap 44)."
+circuit_info,location,Where is the Interlagos circuit located?,OK,1,"Autódromo José Carlos Pace is in São Paulo, Brazil."
+circuit_info,races_held,How many races have been held at Spa?,OK,1,Circuit de Spa-Francorchamps has hosted 57 championship races (Belgian Grand Prix).
+circuit_info,first_last_year,When was the first race at Suzuka?,OK,1,Suzuka Circuit first hosted a race in 1987 (Japanese Grand Prix) and most recently in 2024 (Japanese Grand Prix).
+circuit_info,most_wins,Which driver has won the most at Monza?,OK,5,Most wins at Autodromo Nazionale di Monza: Lewis Hamilton 5; Michael Schumacher 5; Alain Prost 3; Juan Fangio 3; Nelson Piquet 3.
+qualifying_grid,pole,Who took pole at the 2021 Monaco Grand Prix?,OK graph,1,2021 Monaco Grand Prix: Charles Leclerc took pole (1:10.346). Charles Leclerc started from P1 and withdrew (did not start).
+qualifying_grid,grid_gain,Which driver gained the most places from the grid at Monza in 2021?,OK graph,5,Biggest gains at the 2021 Italian Grand Prix: Valtteri Bottas +16 (P19 to P3); George Russell +5 (P14 to P9); Sergio Pérez +3 (P8 to P5); Robert Kubica +3 (P17 to P14); Mick Schumacher +3 (P18 to P15).
+qualifying_grid,q3_appearances,How many times did Albon reach Q3 in 2023?,OK,1,Alexander Albon reached Q3 6 times in 22 qualifying sessions in 2023 (best: P4).
+qualifying_grid,pole_count,How many poles did Leclerc get in 2022?,OK,1,"In 2022, Charles Leclerc qualified P1 9 times and started from P1 9 times in 22 races."
+pit_stops,fastest_stop,What was the fastest pit stop at the 2023 Qatar Grand Prix?,OK graph,5,"Fastest pit stop at the 2023 Qatar Grand Prix: Oscar Piastri, 27.489 s (stop 3, lap 43)."
+pit_stops,avg_stops,How many pit stops per driver on average at the 2022 Hungarian Grand Prix?,OK,1,"At the 2022 Hungarian Grand Prix, 20 drivers made 42 stops: 2.1 per driver on average."
+pit_stops,driver_stops,How many pit stops did Hamilton make at the 2021 British Grand Prix?,OK graph,2,"Lewis Hamilton made 2 pit stops at the 2021 British Grand Prix: lap 2 (34:08.376 (min:s, includes a stoppage)); lap 27 (40.266 s)."
+pit_stops,team_avg,Which team had the quickest average pit stops at the 2023 Dutch Grand Prix?,OK,10,Average pit-lane time by team at the 2023 Dutch Grand Prix: Aston Martin 22.146 s (10 stops); Red Bull 22.231 s (10 stops); Alfa Romeo 22.235 s (8 stops); Mercedes 22.754 s (10 stops); Ferrari 23.268 s (6 stops); Alpine F1 Team 23.81 s (9 stops); McLaren 24.724 s (9 stops); Haas F1 Team 24.757 s (9 stops); Williams 26.734 s (3 stops); AlphaTauri 26.961 s (10 stops).
+season_history,points_leader,Who led the championship points in 2016?,OK,5,"2016 points leader: Nico Rosberg with 385.0 points; then Lewis Hamilton 380.0, Daniel Ricciardo 256.0, Sebastian Vettel 212.0, Max Verstappen 204.0."
+season_history,drivers_count,How many drivers raced in the 2020 season?,OK,1,23 different drivers took part in the 17 races of 2020.
+season_history,team_changes,Which drivers changed teams between 2020 and 2021?,OK graph,6,Drivers who changed teams between 2020 and 2021: Carlos Sainz (McLaren to Ferrari); Daniel Ricciardo (Renault to McLaren); Esteban Ocon (Renault to Alpine F1 Team); Lance Stroll (Racing Point to Aston Martin); Sebastian Vettel (Ferrari to Aston Martin); Sergio Pérez (Racing Point to Red Bull).
+season_history,races_count,How many races were there in 2023?,OK,1,"The 2023 season had 22 races, from the Bahrain Grand Prix (2023-03-05) to the Abu Dhabi Grand Prix (2023-11-26)."

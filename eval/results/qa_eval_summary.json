@@ -1,0 +1,18 @@
+{
+  "items": 40,
+  "model": null,
+  "end_to_end_ok": 40,
+  "route_accuracy": 1.0,
+  "failures_by_stage": {},
+  "by_category": {
+    "ambiguous": "2/2",
+    "clarify_reply": "4/4",
+    "empty": "3/3",
+    "followup": "6/6",
+    "missing": "2/2",
+    "oos": "5/5",
+    "predict": "2/2",
+    "single": "15/15",
+    "typo": "1/1"
+  }
+}

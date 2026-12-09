@@ -1,0 +1,6 @@
+model,prompt,task,answers,api_errors,correctness_mean,fully_correct_pct,faithful_pct,refusal_on_probes_pct,latency_mean_s,tokens_in_mean,tokens_out_mean
+local/Qwen/Qwen2.5-1.5B-Instruct,few,v1,40,0,0.885,80.0,95.0,20.0,2.03,1340.2,53.9
+local/Qwen/Qwen2.5-1.5B-Instruct,few,v2,40,0,0.873,80.0,95.0,20.0,3.67,2658.2,53.5
+local/Qwen/Qwen2.5-1.5B-Instruct,zero,v1,40,0,0.988,95.0,92.5,0.0,2.12,372.2,56.2
+local/Qwen/Qwen2.5-1.5B-Instruct,zero,v2,40,0,1.0,100.0,92.5,0.0,3.34,500.2,86.7
+openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,few,v2,40,0,1.0,100.0,100.0,100.0,7.54,2690.2,230.1

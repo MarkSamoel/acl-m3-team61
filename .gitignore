@@ -1,0 +1,12 @@
+*.pyc
+.cache/
+.env
+.pytest_cache/
+.venv/
+__pycache__/
+data/
+eval/results/*.npy
+logs/
+eval/results/_*.log
+.env.*
+!.env.example

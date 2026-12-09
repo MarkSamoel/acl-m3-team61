@@ -1,0 +1,61 @@
+question,gold,rules,embedding,emb_score,emb_second,emb_reason
+How many podiums did Leclerc get in 2022?,driver_season_stats,driver_season_stats,driver_season_stats,0.934,driver_career:0.871,nearest intent above tau with enough margin
+How many points did Norris score in 2023?,driver_season_stats,driver_season_stats,driver_season_stats,0.922,teammate_h2h:0.726,nearest intent above tau with enough margin
+Leclerc's average finishing position in 2019,driver_season_stats,driver_season_stats,driver_season_stats,0.966,driver_circuit_record:0.712,nearest intent above tau with enough margin
+How many wins did Hamilton have at Silverstone before 2020?,driver_circuit_record,driver_circuit_record,driver_circuit_record,0.878,circuit_info:0.856,nearest intent above tau with enough margin
+What is Alonso's average finish at Monza?,driver_circuit_record,driver_circuit_record,driver_circuit_record,1.000,driver_season_stats:0.736,nearest intent above tau with enough margin
+How many times has Russell raced at Spa?,driver_circuit_record,driver_circuit_record,driver_circuit_record,0.969,circuit_info:0.772,nearest intent above tau with enough margin
+How many career wins does Vettel have?,driver_career,driver_career,REPHRASE,0.779,driver_season_stats:0.774,margin 0.005 < delta 0.02 (driver_career vs driver_season_stats)
+When did Leclerc get his first win?,driver_career,driver_career,driver_career,0.905,season_history:0.772,nearest intent above tau with enough margin
+Total poles for Max Verstappen,driver_career,driver_career,qualifying_grid,0.815,driver_career:0.722,nearest intent above tau with enough margin
+How reliable was Williams between 2014 and 2021?,constructor_performance,constructor_performance,constructor_performance,0.810,season_history:0.570,nearest intent above tau with enough margin
+How many points did Ferrari score in 2022?,constructor_performance,constructor_performance,constructor_performance,1.000,season_history:0.753,nearest intent above tau with enough margin
+How many wins did Red Bull get in 2023?,constructor_performance,constructor_performance,constructor_performance,1.000,season_history:0.638,nearest intent above tau with enough margin
+"Who finished ahead more often, Norris or Ricciardo at McLaren?",teammate_h2h,teammate_h2h,teammate_h2h,0.956,constructor_performance:0.712,nearest intent above tau with enough margin
+Did Russell outqualify Hamilton in 2022?,teammate_h2h,teammate_h2h,teammate_h2h,0.861,driver_season_stats:0.730,nearest intent above tau with enough margin
+Who won the 2019 German Grand Prix?,race_result,race_result,race_result,1.000,qualifying_grid:0.830,nearest intent above tau with enough margin
+Who was on the podium at the 2021 Abu Dhabi Grand Prix?,race_result,race_result,REPHRASE,0.836,race_result:0.820,margin 0.016 < delta 0.02 (qualifying_grid vs race_result)
+Who set the fastest lap at the British GP 2020?,race_result,race_result,race_result,0.947,qualifying_grid:0.721,nearest intent above tau with enough margin
+Where is the Suzuka circuit located?,circuit_info,circuit_info,circuit_info,0.721,driver_circuit_record:0.368,nearest intent above tau with enough margin
+How many races has Monza hosted?,circuit_info,circuit_info,circuit_info,0.794,driver_circuit_record:0.674,nearest intent above tau with enough margin
+Who has the most wins at Monaco?,circuit_info,circuit_info,circuit_info,0.695,driver_circuit_record:0.580,nearest intent above tau with enough margin
+Which driver gained the most places from the grid at Monza in 2021?,qualifying_grid,qualifying_grid,circuit_info,0.727,driver_circuit_record:0.676,nearest intent above tau with enough margin
+Who took pole at the 2023 Japanese Grand Prix?,qualifying_grid,qualifying_grid,qualifying_grid,0.960,race_result:0.700,nearest intent above tau with enough margin
+How many Q3 appearances did Albon have in 2022?,qualifying_grid,qualifying_grid,qualifying_grid,0.914,driver_season_stats:0.719,nearest intent above tau with enough margin
+What was the fastest pit stop at the 2023 Qatar Grand Prix?,pit_stops,pit_stops,pit_stops,0.962,qualifying_grid:0.621,nearest intent above tau with enough margin
+Average number of stops per driver at the 2022 Monaco GP,pit_stops,pit_stops,pit_stops,0.973,driver_season_stats:0.715,nearest intent above tau with enough margin
+Which team had the slowest pit stops at the 2021 Bahrain Grand Prix?,pit_stops,pit_stops,pit_stops,0.902,qualifying_grid:0.623,nearest intent above tau with enough margin
+Which drivers changed teams between 2020 and 2021?,season_history,season_history,season_history,0.923,teammate_h2h:0.768,nearest intent above tau with enough margin
+Who was the championship points leader in 2016?,season_history,season_history,season_history,0.701,constructor_performance:0.666,nearest intent above tau with enough margin
+How many drivers raced in 2005?,season_history,season_history,REPHRASE,0.818,season_history:0.803,margin 0.015 < delta 0.02 (driver_season_stats vs season_history)
+How many races were there in 2023?,season_history,season_history,race_result,0.764,qualifying_grid:0.713,nearest intent above tau with enough margin
+Predict Norris at the 2024 Miami Grand Prix,podium_prediction,podium_prediction,podium_prediction,0.831,qualifying_grid:0.765,nearest intent above tau with enough margin
+What are Leclerc's chances of a podium starting P2 at Monaco 2024?,podium_prediction,podium_prediction,podium_prediction,0.896,driver_circuit_record:0.745,nearest intent above tau with enough margin
+What's the weather in Monza tomorrow?,out_of_scope,out_of_scope,out_of_scope,0.546,circuit_info:0.510,OOS rule evidence (non-F1 / not in graph / future season)
+Who will win the 2026 championship?,out_of_scope,out_of_scope,out_of_scope,0.811,constructor_performance:0.573,OOS rule evidence (non-F1 / not in graph / future season)
+What is the capital of France?,out_of_scope,out_of_scope,out_of_scope,0.724,driver_circuit_record:0.340,OOS rule evidence (non-F1 / not in graph / future season)
+What is Hamilton's salary?,out_of_scope,out_of_scope,out_of_scope,0.636,out_of_scope:0.635,OOS rule evidence (non-F1 / not in graph / future season)
+What was Verstappen's fastest lap time at Spa?,out_of_scope,out_of_scope,out_of_scope,0.718,circuit_info:0.715,OOS rule evidence (non-F1 / not in graph / future season)
+And in 2020?,REPHRASE,REPHRASE,REPHRASE,0.412,out_of_scope:0.399,margin 0.013 < delta 0.02 (constructor_performance vs out_of_scope)
+Give me Hamilton's 2020 tally,driver_season_stats,driver_season_stats,driver_season_stats,0.809,season_history:0.648,nearest intent above tau with enough margin
+Was 2021 a good year for Verstappen?,driver_season_stats,driver_season_stats,driver_season_stats,0.779,season_history:0.690,nearest intent above tau with enough margin
+Hamilton's record at Silverstone,driver_circuit_record,driver_circuit_record,driver_circuit_record,1.000,circuit_info:0.604,nearest intent above tau with enough margin
+How did Alonso usually do around Monza?,driver_circuit_record,driver_circuit_record,driver_circuit_record,0.806,circuit_info:0.574,nearest intent above tau with enough margin
+Victories for Prost across his whole career,driver_career,driver_career,driver_career,0.902,driver_season_stats:0.698,nearest intent above tau with enough margin
+Is Ferrari's 2022 car fragile? how many times did they not finish?,constructor_performance,constructor_performance,constructor_performance,0.710,race_result:0.639,nearest intent above tau with enough margin
+Mercedes' haul in 2016,constructor_performance,constructor_performance,constructor_performance,0.634,season_history:0.612,nearest intent above tau with enough margin
+"Between Bottas and Hamilton, who came out on top at Mercedes?",teammate_h2h,teammate_h2h,teammate_h2h,0.795,qualifying_grid:0.682,nearest intent above tau with enough margin
+Russell or Hamilton in 2023?,teammate_h2h,teammate_h2h,teammate_h2h,0.805,driver_season_stats:0.722,nearest intent above tau with enough margin
+Top three at the 2021 Brazilian GP,race_result,race_result,race_result,0.873,podium_prediction:0.758,nearest intent above tau with enough margin
+2019 German Grand Prix results,race_result,race_result,race_result,0.863,qualifying_grid:0.750,nearest intent above tau with enough margin
+Tell me about the Baku circuit,circuit_info,circuit_info,circuit_info,0.680,driver_circuit_record:0.463,nearest intent above tau with enough margin
+What country is Interlagos in?,circuit_info,circuit_info,circuit_info,0.960,driver_circuit_record:0.364,nearest intent above tau with enough margin
+Who started first at Monza 2021?,qualifying_grid,qualifying_grid,circuit_info,0.697,driver_circuit_record:0.465,nearest intent above tau with enough margin
+Who climbed the most places at the 2022 Hungarian GP?,qualifying_grid,qualifying_grid,qualifying_grid,0.785,race_result:0.738,nearest intent above tau with enough margin
+Quickest stop in Qatar 2023,pit_stops,pit_stops,pit_stops,0.572,driver_circuit_record:0.531,nearest intent above tau with enough margin
+Who topped the standings in 2008?,season_history,season_history,constructor_performance,0.653,season_history:0.603,nearest intent above tau with enough margin
+Who was world champion in 2010?,season_history,season_history,REPHRASE,0.699,race_result:0.566,"closest to OOS but the message has F1 content -> ask, don't refuse"
+Can Leclerc make the podium in Monaco 2024 if he starts third?,podium_prediction,podium_prediction,podium_prediction,0.804,driver_circuit_record:0.755,nearest intent above tau with enough margin
+Who is the best football player?,out_of_scope,out_of_scope,out_of_scope,0.396,season_history:0.296,OOS rule evidence (non-F1 / not in graph / future season)
+How much does Verstappen earn?,out_of_scope,out_of_scope,out_of_scope,0.748,driver_season_stats:0.639,OOS rule evidence (non-F1 / not in graph / future season)
+Tell me a joke,out_of_scope,out_of_scope,out_of_scope,0.868,race_result:0.155,OOS rule evidence (non-F1 / not in graph / future season)

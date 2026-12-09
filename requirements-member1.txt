@@ -1,0 +1,8 @@
+# Member 1 only (the team requirements.txt is a superset)
+pytest
+pyyaml
+rapidfuzz            # Phase 4 typos
+sentence-transformers  # Phase 3 embeddings (pulls torch, about 1 GB: install on E:)
+scikit-learn         # Phase 5 confusion matrix
+matplotlib           # Phase 5 confusion matrix PNG
+pandas

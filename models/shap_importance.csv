@@ -1,0 +1,17 @@
+Feature,Mean Absolute SHAP
+grid,0.8850613030891569
+qualifying_position,0.8697841767005033
+year,0.37576400427274625
+driver_points_before_race,0.30957347640318134
+round,0.268002689642536
+constructor_career_podium_rate,0.2487503365629425
+driver_last5_podium_rate,0.1956735245929344
+q1_missing,0.13048302782642165
+driver_career_podium_rate,0.12993629913703186
+constructor_last5_podium_rate,0.08097581489625558
+grid_missing,0.061223778503897694
+constructor_prior_entries,0.048753637861014186
+constructor_points_before_race,0.03834352546083981
+driver_prior_starts,0.022981096912961924
+q1_seconds,0.012562503521387795
+qualifying_available,1.5436219739585038e-17

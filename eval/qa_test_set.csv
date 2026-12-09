@@ -1,0 +1,41 @@
+conv,message,category,exp_route,exp_intent,exp_metric,exp_entities,note
+c01,How many podiums did Leclerc get in 2022?,single,qa,driver_season_stats,podiums,"{""driver"": ""Charles Leclerc"", ""season"": 2022}",brief follow-up chain start
+c01,And in 2020?,followup,qa,driver_season_stats,podiums,"{""driver"": ""Charles Leclerc"", ""season"": 2020}",keeps driver replaces season
+c01,What about Norris?,followup,qa,driver_season_stats,podiums,"{""driver"": ""Lando Norris"", ""season"": 2020}",keeps season replaces driver
+c01,2021?,followup,qa,driver_season_stats,podiums,"{""driver"": ""Lando Norris"", ""season"": 2021}",bare year reuses driver
+c01,How many points did he score in 2019?,followup,qa,driver_season_stats,points,"{""driver"": ""Lando Norris"", ""season"": 2019}",pronoun reuses cached driver
+c01,What's the weather in Monza tomorrow?,oos,oos,out_of_scope,,{},OOS must not clear the cache
+c01,And in 2022?,followup,qa,driver_season_stats,points,"{""driver"": ""Lando Norris"", ""season"": 2022}",cache survived the OOS turn
+c02,How many wins did Schumacher get in his career?,ambiguous,clarify,driver_career,wins,{},Michael / Ralf / Mick
+c02,Michael,clarify_reply,qa,driver_career,wins,"{""driver"": ""Michael Schumacher""}",reply resolves the clarification
+c03,How many wins did Verstappen have in 2021?,ambiguous,qa,driver_season_stats,wins,"{""driver"": ""Max Verstappen"", ""season"": 2021}",season filter resolves Jos vs Max
+c04,How many podiums did Leklerk get in 2022?,typo,clarify,,,{},Did you mean Charles Leclerc?
+c04,yes,clarify_reply,qa,driver_season_stats,podiums,"{""driver"": ""Charles Leclerc"", ""season"": 2022}",confirmed typo
+c05,Who won the German Grand Prix?,missing,clarify,race_result,winner,{},race without a year
+c05,2019,clarify_reply,qa,race_result,winner,"{""race"": ""2019 German Grand Prix""}",year completes the race
+c06,How many points did Ferrari score?,missing,clarify,constructor_performance,points,{},season missing -> ask
+c06,2019,clarify_reply,qa,constructor_performance,points,"{""constructor"": ""Ferrari"", ""season"": 2019}",
+c07,How reliable was Williams between 2014 and 2021?,single,qa,constructor_performance,reliability,"{""constructor"": ""Williams"", ""year_from"": 2014, ""year_to"": 2021}",brief example
+c08,"Who finished ahead more often, Norris or Ricciardo at McLaren?",single,qa,teammate_h2h,finished_ahead,"{""driver"": ""Lando Norris"", ""driver2"": ""Daniel Ricciardo"", ""constructor"": ""McLaren""}",brief example; two entities
+c08,And who outqualified who?,followup,qa,teammate_h2h,outqualified,"{""driver"": ""Lando Norris"", ""driver2"": ""Daniel Ricciardo"", ""constructor"": ""McLaren""}",metric-only follow-up
+c09,Who won the 2019 German Grand Prix?,single,qa,race_result,winner,"{""race"": ""2019 German Grand Prix""}",brief example
+c10,Which driver gained the most places from the grid at Monza in 2021?,single,qa,qualifying_grid,grid_gain,"{""race"": ""2021 Italian Grand Prix""}",brief example; circuit+season -> race
+c11,What was the fastest pit stop at the 2023 Qatar Grand Prix?,single,qa,pit_stops,fastest_stop,"{""race"": ""2023 Qatar Grand Prix""}",brief example
+c12,Which drivers changed teams between 2020 and 2021?,single,qa,season_history,team_changes,"{""year_from"": 2020, ""year_to"": 2021}",brief example
+c13,Where is the Suzuka circuit?,single,qa,circuit_info,location,"{""circuit"": ""Suzuka Circuit""}",
+c14,How many Q3 appearances did Norris have in 2022?,single,qa,qualifying_grid,q3_appearances,"{""driver"": ""Lando Norris"", ""season"": 2022}",
+c15,How many times has Alonso won at Monaco?,single,qa,driver_circuit_record,wins,"{""driver"": ""Fernando Alonso"", ""circuit"": ""Circuit de Monaco""}",
+c16,When was Kimi Raikkonen's first and last win?,single,qa,driver_career,first_last_win,"{""driver"": ""Kimi Räikkönen""}",accented name
+c17,How many pit stops did Verstappen make at the 2023 Dutch Grand Prix?,single,qa,pit_stops,driver_stops,"{""driver"": ""Max Verstappen"", ""race"": ""2023 Dutch Grand Prix""}",race year resolves Verstappen
+c18,Who led the championship points in 2008?,single,qa,season_history,points_leader,"{""season"": 2008}",
+c19,How many points did McLaren score in 2024?,single,qa,constructor_performance,points,"{""constructor"": ""McLaren"", ""season"": 2024}",sprint points excluded (scope)
+c20,Which driver has won the most at Silverstone?,single,qa,circuit_info,most_wins,"{""circuit"": ""Silverstone Circuit""}",paraphrase fixed in rules
+c21,What was the fastest pit stop at the 1995 Monaco Grand Prix?,empty,no_data,pit_stops,fastest_stop,"{""race"": ""1995 Monaco Grand Prix""}",pit data only from 2011
+c22,Who set the fastest lap at the 1990 British Grand Prix?,empty,no_data,race_result,fastest_lap,"{""race"": ""1990 British Grand Prix""}",fastest-lap data only from 2004
+c23,How many races did Lando Norris start at Indianapolis?,empty,no_data,driver_circuit_record,starts,"{""driver"": ""Lando Norris"", ""circuit"": ""Indianapolis Motor Speedway""}",never raced there
+c24,What is Lewis Hamilton's salary?,oos,oos,out_of_scope,,{},not in the graph
+c25,Who will win the 2026 championship?,oos,oos,out_of_scope,,{},future season
+c26,What's the best pizza in Rome?,oos,oos,out_of_scope,,{},not F1
+c27,What tyres did Verstappen use at Monza in 2023?,oos,oos,out_of_scope,,{},tyres not in the graph
+c28,Predict Norris at the 2024 Miami Grand Prix starting P5,predict,predict,podium_prediction,,"{""driver"": ""Lando Norris"", ""race"": ""2024 Miami Grand Prix""}",prediction route; grid=5 prefilled
+c29,What are Leclerc's chances of a podium at the 2023 Monaco Grand Prix if he qualified 6th?,predict,predict,podium_prediction,,"{""driver"": ""Charles Leclerc"", ""race"": ""2023 Monaco Grand Prix""}",prediction route; quali=6

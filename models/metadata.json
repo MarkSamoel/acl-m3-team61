@@ -1,0 +1,33 @@
+{
+  "feature_columns": [
+    "grid",
+    "grid_missing",
+    "qualifying_position",
+    "q1_seconds",
+    "qualifying_available",
+    "q1_missing",
+    "driver_prior_starts",
+    "driver_career_podium_rate",
+    "driver_last5_podium_rate",
+    "constructor_prior_entries",
+    "constructor_career_podium_rate",
+    "constructor_last5_podium_rate",
+    "driver_points_before_race",
+    "constructor_points_before_race",
+    "year",
+    "round"
+  ],
+  "thresholds": {
+    "Logistic Regression": 0.29
+  },
+  "deployed_model": "Logistic Regression",
+  "validation_f1": 0.7034,
+  "split_rows": {
+    "train_2006_2019": 5775,
+    "val_2020_2021": 780,
+    "test_2022_2024": 1359
+  },
+  "source": "Regenerated offline by scripts/export_m1_model.py from the M1 notebook code (Kaggle acl-team-61 v13) on the same CSV snapshot; the app never trains.",
+  "sklearn_version": "1.9.1",
+  "global_shap_max_abs_diff_vs_m1": 0.0
+}

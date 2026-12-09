@@ -1,0 +1,22 @@
+# Milestone 3 - Pit Wall F1 Graph-RAG assistant (Python 3.10-3.13)
+# Member 1 (intent + entities)
+pyyaml
+rapidfuzz
+sentence-transformers          # embedding intent classifier (pulls torch)
+# graph retrieval
+neo4j>=5
+certifi                        # trusted CA bundle for Aura (see src/f1rag/retrieval/db.py)
+# prediction (Milestone 1 model, loaded from models/)
+pandas
+numpy
+scikit-learn
+joblib
+shap
+lime
+matplotlib
+# LLM layer: OpenRouter / Groq via HTTPS (no SDK needed); local open-weight model:
+transformers
+torch                          # GPU: pip install torch --index-url https://download.pytorch.org/whl/cu130
+# interface + tests
+streamlit
+pytest

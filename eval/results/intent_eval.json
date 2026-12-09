@@ -1,0 +1,524 @@
+{
+  "n": 108,
+  "authors": {
+    "Amr": 60,
+    "AI-1": 24,
+    "AI-2": 24
+  },
+  "results": {
+    "rules": {
+      "method": "rules",
+      "n": 108,
+      "accuracy": 0.778,
+      "correct": 84,
+      "wrong_intent": 3,
+      "rephrase": 21,
+      "macro_f1": 0.849,
+      "metric_accuracy_when_intent_correct": 0.918,
+      "oos_recall": 0.6,
+      "false_oos_on_in_scope": 1,
+      "followup_accuracy": 0.857,
+      "by_author": {
+        "AI-1": {
+          "n": 24,
+          "accuracy": 0.792,
+          "wrong_intent": 0
+        },
+        "AI-2": {
+          "n": 24,
+          "accuracy": 0.75,
+          "wrong_intent": 2
+        },
+        "Amr": {
+          "n": 60,
+          "accuracy": 0.783,
+          "wrong_intent": 1
+        }
+      },
+      "mean_ms": 1.6,
+      "per_intent": {
+        "driver_season_stats": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "driver_circuit_record": {
+          "n": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "driver_career": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.933
+        },
+        "constructor_performance": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.947
+        },
+        "teammate_h2h": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "race_result": {
+          "n": 10,
+          "precision": 0.778,
+          "recall": 0.7,
+          "f1": 0.737
+        },
+        "circuit_info": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769
+        },
+        "qualifying_grid": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.947
+        },
+        "pit_stops": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667
+        },
+        "season_history": {
+          "n": 9,
+          "precision": 1.0,
+          "recall": 0.556,
+          "f1": 0.714
+        },
+        "podium_prediction": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769
+        },
+        "out_of_scope": {
+          "n": 10,
+          "precision": 0.857,
+          "recall": 0.6,
+          "f1": 0.706
+        }
+      },
+      "errors": [
+        {
+          "id": "A11",
+          "q": "Ayrton Senna's lifetime pole positions",
+          "gold": "driver_career",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A23",
+          "q": "Which driver took the chequered flag first at the 2012 European Grand Prix?",
+          "gold": "race_result",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A27",
+          "q": "Who triumphed in the 2010 Abu Dhabi race?",
+          "gold": "race_result",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A30",
+          "q": "When did Formula 1 first visit Sakhir?",
+          "gold": "circuit_info",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A38",
+          "q": "How many pit stops did Russell make at the 2022 Silverstone race?",
+          "gold": "pit_stops",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A39",
+          "q": "Average number of tyre stops per car at the 2023 Monaco GP",
+          "gold": "pit_stops",
+          "pred": "out_of_scope"
+        },
+        {
+          "id": "A42",
+          "q": "How many different drivers started a race in 1998?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A43",
+          "q": "Who swapped teams going from 2023 into 2024?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A45",
+          "q": "Who finished top of the points table in 1994?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A48",
+          "q": "Do you think Russell gets a podium at the 2024 Las Vegas GP from pole?",
+          "gold": "podium_prediction",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A50",
+          "q": "What is the best restaurant in Monaco?",
+          "gold": "out_of_scope",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A51",
+          "q": "Who won the 2022 FIFA World Cup?",
+          "gold": "out_of_scope",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A52",
+          "q": "How fast does Verstappen's car go on the straights?",
+          "gold": "out_of_scope",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X11",
+          "q": "who got fastest lap at spa 2021",
+          "gold": "race_result",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X14",
+          "q": "who has the most wins there?",
+          "gold": "circuit_info",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X15",
+          "q": "How many places did Perez gain from the grid in Sakhir 2020?",
+          "gold": "qualifying_grid",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X18",
+          "q": "What was Ferrari's average pit stop time across the 2022 season?",
+          "gold": "pit_stops",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X19",
+          "q": "How many different drivers started at least one race in 1994?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y08",
+          "q": "Between 2014 and 2021, which constructor suffered the fewest mechanical retirements?",
+          "gold": "constructor_performance",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y14",
+          "q": "Who has the most Grand Prix victories at the Hungaroring?",
+          "gold": "circuit_info",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y18",
+          "q": "On average, how many stops did Verstappen make per race in 2022?",
+          "gold": "pit_stops",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y21",
+          "q": "Do you think Norris would have made the podium at the 2023 Singapore Grand Prix?",
+          "gold": "podium_prediction",
+          "pred": "race_result"
+        },
+        {
+          "id": "Y22",
+          "q": "Would Leclerc have been a podium finisher at the 2024 Monaco Grand Prix?",
+          "gold": "podium_prediction",
+          "pred": "race_result"
+        },
+        {
+          "id": "Y24",
+          "q": "and at the 2022 Belgian Grand Prix?",
+          "gold": "out_of_scope",
+          "pred": "REPHRASE"
+        }
+      ]
+    },
+    "embedding": {
+      "method": "embedding",
+      "n": 108,
+      "accuracy": 0.759,
+      "correct": 82,
+      "wrong_intent": 11,
+      "rephrase": 15,
+      "macro_f1": 0.81,
+      "metric_accuracy_when_intent_correct": 0.882,
+      "oos_recall": 0.6,
+      "false_oos_on_in_scope": 1,
+      "followup_accuracy": 0.714,
+      "by_author": {
+        "AI-1": {
+          "n": 24,
+          "accuracy": 0.75,
+          "wrong_intent": 2
+        },
+        "AI-2": {
+          "n": 24,
+          "accuracy": 0.792,
+          "wrong_intent": 1
+        },
+        "Amr": {
+          "n": 60,
+          "accuracy": 0.75,
+          "wrong_intent": 8
+        }
+      },
+      "mean_ms": 944.2,
+      "per_intent": {
+        "driver_season_stats": {
+          "n": 10,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        },
+        "driver_circuit_record": {
+          "n": 9,
+          "precision": 1.0,
+          "recall": 0.778,
+          "f1": 0.875
+        },
+        "driver_career": {
+          "n": 8,
+          "precision": 0.833,
+          "recall": 0.625,
+          "f1": 0.714
+        },
+        "constructor_performance": {
+          "n": 10,
+          "precision": 0.889,
+          "recall": 0.8,
+          "f1": 0.842
+        },
+        "teammate_h2h": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769
+        },
+        "race_result": {
+          "n": 10,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
+        },
+        "circuit_info": {
+          "n": 8,
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.778
+        },
+        "qualifying_grid": {
+          "n": 10,
+          "precision": 0.889,
+          "recall": 0.8,
+          "f1": 0.842
+        },
+        "pit_stops": {
+          "n": 8,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "season_history": {
+          "n": 9,
+          "precision": 1.0,
+          "recall": 0.444,
+          "f1": 0.615
+        },
+        "podium_prediction": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out_of_scope": {
+          "n": 10,
+          "precision": 0.857,
+          "recall": 0.6,
+          "f1": 0.706
+        }
+      },
+      "errors": [
+        {
+          "id": "A02",
+          "q": "Count Lewis Hamilton's victories during 2018",
+          "gold": "driver_season_stats",
+          "pred": "driver_career"
+        },
+        {
+          "id": "A08",
+          "q": "Count Leclerc's podiums at Monza",
+          "gold": "driver_circuit_record",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A11",
+          "q": "Ayrton Senna's lifetime pole positions",
+          "gold": "driver_career",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A13",
+          "q": "All-time podium tally for Fernando Alonso",
+          "gold": "driver_career",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A22",
+          "q": "Compare Gasly and Tsunoda's points in races they both started in 2022",
+          "gold": "teammate_h2h",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A23",
+          "q": "Which driver took the chequered flag first at the 2012 European Grand Prix?",
+          "gold": "race_result",
+          "pred": "qualifying_grid"
+        },
+        {
+          "id": "A27",
+          "q": "Who triumphed in the 2010 Abu Dhabi race?",
+          "gold": "race_result",
+          "pred": "circuit_info"
+        },
+        {
+          "id": "A36",
+          "q": "Who lined up first on the grid at Singapore in 2019?",
+          "gold": "qualifying_grid",
+          "pred": "circuit_info"
+        },
+        {
+          "id": "A39",
+          "q": "Average number of tyre stops per car at the 2023 Monaco GP",
+          "gold": "pit_stops",
+          "pred": "out_of_scope"
+        },
+        {
+          "id": "A41",
+          "q": "Who claimed the drivers' title in 2005?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A42",
+          "q": "How many different drivers started a race in 1998?",
+          "gold": "season_history",
+          "pred": "pit_stops"
+        },
+        {
+          "id": "A44",
+          "q": "Length of the 2021 F1 calendar in races",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "A50",
+          "q": "What is the best restaurant in Monaco?",
+          "gold": "out_of_scope",
+          "pred": "circuit_info"
+        },
+        {
+          "id": "A51",
+          "q": "Who won the 2022 FIFA World Cup?",
+          "gold": "out_of_scope",
+          "pred": "constructor_performance"
+        },
+        {
+          "id": "A52",
+          "q": "How fast does Verstappen's car go on the straights?",
+          "gold": "out_of_scope",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X04",
+          "q": "What was Alonso's average finishing position around Interlagos across his career?",
+          "gold": "driver_circuit_record",
+          "pred": "driver_season_stats"
+        },
+        {
+          "id": "X08",
+          "q": "Show me McLaren's DNF and reliability record from 2015 to 2017",
+          "gold": "constructor_performance",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X14",
+          "q": "who has the most wins there?",
+          "gold": "circuit_info",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X15",
+          "q": "How many places did Perez gain from the grid in Sakhir 2020?",
+          "gold": "qualifying_grid",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X19",
+          "q": "How many different drivers started at least one race in 1994?",
+          "gold": "season_history",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "X20",
+          "q": "and how many races were on the calendar?",
+          "gold": "season_history",
+          "pred": "race_result"
+        },
+        {
+          "id": "Y06",
+          "q": "How many pole positions did Mika H\u00e4kkinen collect throughout his F1 career?",
+          "gold": "driver_career",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y08",
+          "q": "Between 2014 and 2021, which constructor suffered the fewest mechanical retirements?",
+          "gold": "constructor_performance",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y09",
+          "q": "Across the 2019 season, how often did Leclerc out-qualify Vettel?",
+          "gold": "teammate_h2h",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y10",
+          "q": "and for 2020?",
+          "gold": "teammate_h2h",
+          "pred": "REPHRASE"
+        },
+        {
+          "id": "Y24",
+          "q": "and at the 2022 Belgian Grand Prix?",
+          "gold": "out_of_scope",
+          "pred": "race_result"
+        }
+      ]
+    }
+  }
+}

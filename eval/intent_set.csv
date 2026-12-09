@@ -1,0 +1,61 @@
+id,question,label,metric,history,author,note
+A01,What was Max Verstappen's points haul in the 2023 championship?,driver_season_stats,points,,Amr,
+A02,Count Lewis Hamilton's victories during 2018,driver_season_stats,wins,,Amr,
+A03,"In 2017, how often did Bottas stand on the podium?",driver_season_stats,podiums,,Amr,
+A04,"Where did Ocon usually finish across the 2020 season, on average?",driver_season_stats,avg_finish,,Amr,
+A05,Sainz 2023: total points?,driver_season_stats,points,,Amr,terse
+A06,Has Alonso ever won at Suzuka?,driver_circuit_record,wins,,Amr,
+A07,What's Perez's typical finishing spot at Baku?,driver_circuit_record,avg_finish,,Amr,
+A08,Count Leclerc's podiums at Monza,driver_circuit_record,podiums,,Amr,
+A09,How many starts has Hulkenberg made at the Hungaroring?,driver_circuit_record,starts,,Amr,
+A10,How many Grands Prix has Kimi Raikkonen won in his whole career?,driver_career,wins,,Amr,
+A11,Ayrton Senna's lifetime pole positions,driver_career,poles,,Amr,
+A12,Where and when did Oscar Piastri take his maiden victory?,driver_career,first_last_win,,Amr,
+A13,All-time podium tally for Fernando Alonso,driver_career,podiums,,Amr,
+A14,How did Alpine do in points terms in 2022?,constructor_performance,points,,Amr,
+A15,Race victories for McLaren in 2024,constructor_performance,wins,,Amr,
+A16,What share of races did Haas cars finish from 2016 to 2019?,constructor_performance,reliability,,Amr,
+A17,Podium finishes for Ferrari across the 2023 season,constructor_performance,podiums,,Amr,
+A18,Was Mercedes reliable between 2014 and 2016?,constructor_performance,reliability,,Amr,
+A19,Leclerc vs Sainz at Ferrari: who finished in front more often?,teammate_h2h,finished_ahead,,Amr,
+A20,"In 2021, did Ricciardo or Norris qualify higher more often?",teammate_h2h,outqualified,,Amr,paraphrase of outqualify
+A21,How many races did Vettel and Raikkonen share as Ferrari teammates?,teammate_h2h,shared_races,,Amr,
+A22,Compare Gasly and Tsunoda's points in races they both started in 2022,teammate_h2h,points,,Amr,
+A23,Which driver took the chequered flag first at the 2012 European Grand Prix?,race_result,winner,,Amr,
+A24,Name the top three finishers of the 2020 Tuscan Grand Prix,race_result,podium,,Amr,
+A25,"Fastest lap holder, 2019 Mexican GP",race_result,fastest_lap,,Amr,terse
+A26,Retirements in the 2016 Malaysian Grand Prix,race_result,dnfs,,Amr,
+A27,Who triumphed in the 2010 Abu Dhabi race?,race_result,winner,,Amr,"race named by place, no 'GP'"
+A28,Which country hosts the Losail circuit?,circuit_info,location,,Amr,
+A29,How many times has Zandvoort been on the calendar?,circuit_info,races_held,,Amr,
+A30,When did Formula 1 first visit Sakhir?,circuit_info,first_last_year,,Amr,
+A31,Most successful driver ever at Interlagos?,circuit_info,most_wins,,Amr,
+A32,Pole sitter at the 2022 Belgian Grand Prix?,qualifying_grid,pole,,Amr,
+A33,"Biggest positions gained from the starting grid, 2021 Hungarian GP",qualifying_grid,grid_gain,,Amr,
+A34,How often did Gasly make it into Q3 during 2023?,qualifying_grid,q3_appearances,,Amr,
+A35,Number of pole positions Norris took in 2024,qualifying_grid,pole_count,,Amr,
+A36,Who lined up first on the grid at Singapore in 2019?,qualifying_grid,pole,,Amr,
+A37,Quickest stationary time in the pit lane at the 2021 Sao Paulo Grand Prix?,pit_stops,fastest_stop,,Amr,
+A38,How many pit stops did Russell make at the 2022 Silverstone race?,pit_stops,driver_stops,,Amr,
+A39,Average number of tyre stops per car at the 2023 Monaco GP,pit_stops,avg_stops,,Amr,contains 'tyre' (an OOS word)
+A40,Which pit crew was slowest on average at the 2019 Japanese GP?,pit_stops,team_avg,,Amr,
+A41,Who claimed the drivers' title in 2005?,season_history,points_leader,,Amr,
+A42,How many different drivers started a race in 1998?,season_history,drivers_count,,Amr,
+A43,Who swapped teams going from 2023 into 2024?,season_history,team_changes,,Amr,
+A44,Length of the 2021 F1 calendar in races,season_history,races_count,,Amr,
+A45,Who finished top of the points table in 1994?,season_history,points_leader,,Amr,
+A46,Run a podium prediction for Sainz at the 2024 Mexico City GP,podium_prediction,,,Amr,
+A47,Odds of Piastri finishing top three at the 2024 Hungarian Grand Prix if he starts second?,podium_prediction,,,Amr,
+A48,Do you think Russell gets a podium at the 2024 Las Vegas GP from pole?,podium_prediction,,,Amr,
+A49,"Estimate Hamilton's podium probability, 2024 British GP, grid P1",podium_prediction,,,Amr,
+A50,What is the best restaurant in Monaco?,out_of_scope,,,Amr,names a circuit
+A51,Who won the 2022 FIFA World Cup?,out_of_scope,,,Amr,F1-like wording ('won')
+A52,How fast does Verstappen's car go on the straights?,out_of_scope,,,Amr,names a driver; speed not in graph
+A53,Translate 'pole position' into Arabic,out_of_scope,,,Amr,
+A54,Who will win the 2027 Monaco Grand Prix?,out_of_scope,,,Amr,future race
+A55,How about 2020 then?,driver_season_stats,points,How many points did Hamilton score in 2019?,Amr,follow-up
+A56,What about 2019?,race_result,winner,Who won the 2021 Italian Grand Prix?,Amr,follow-up
+A57,Same for Haas,constructor_performance,reliability,How reliable was Williams between 2014 and 2021?,Amr,follow-up
+A58,and Norris?,driver_circuit_record,wins,How many wins has Verstappen got at Zandvoort?,Amr,follow-up
+A59,2022?,qualifying_grid,pole,Who took pole at the 2023 Monaco Grand Prix?,Amr,follow-up
+A60,What's the capital of Qatar?,out_of_scope,,Fastest pit stop at the 2023 Qatar GP?,Amr,OOS inside a conversation
