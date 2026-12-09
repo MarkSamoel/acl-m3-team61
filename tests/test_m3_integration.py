@@ -113,3 +113,8 @@ def test_result_question_without_race_routes_to_race_result(q, metric):
 def test_non_f1_winner_question_is_not_a_race_question():
     from f1rag.understand import classify_intent
     assert classify_intent("Who won the 2022 FIFA World Cup?").intent.label != "race_result"
+
+
+def test_other_sports_are_out_of_scope():
+    from f1rag.understand import classify_intent
+    assert classify_intent("Who won the 2022 FIFA World Cup?").intent.label == "out_of_scope"

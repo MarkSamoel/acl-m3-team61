@@ -65,7 +65,8 @@ W = {
              r"pole|podium|lap|pit|qualif\w*|champion\w*|season|circuit|track|win|wins|won|points|"
              r"grid|f1's)\b"),
     "non_f1": rx(r"\b(weather|rain|raining|temperature|forecast for|football|soccer|basketball|nba|"
-                 r"tennis|cricket|movie|film|song|music|recipe|cook|cooking|stock|share price|"
+                 r"tennis|cricket|world cup|fifa|olympics?|super bowl|premier league|champions league|golf|"
+                 r"movie|film|song|music|recipe|cook|cooking|stock|share price|"
                  r"bitcoin|crypto|salary|salaries|earn|earns|net worth|paid|girlfriend|wife|married|"
                  r"how old|age|birthday|height|tall|lap ?times?|sprint|tyres?|tires?|engine|"
                  r"horsepower|top speed|crash\w*|accidents?|collisions?|penalt\w*|budget|sponsors?|tickets?|tv|"

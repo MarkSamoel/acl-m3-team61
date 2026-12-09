@@ -9,13 +9,13 @@
     "rules": {
       "method": "rules",
       "n": 108,
-      "accuracy": 0.787,
-      "correct": 85,
+      "accuracy": 0.796,
+      "correct": 86,
       "wrong_intent": 3,
-      "rephrase": 20,
-      "macro_f1": 0.854,
+      "rephrase": 19,
+      "macro_f1": 0.86,
       "metric_accuracy_when_intent_correct": 0.919,
-      "oos_recall": 0.6,
+      "oos_recall": 0.7,
       "false_oos_on_in_scope": 1,
       "followup_accuracy": 0.857,
       "by_author": {
@@ -31,11 +31,11 @@
         },
         "Amr": {
           "n": 60,
-          "accuracy": 0.783,
+          "accuracy": 0.8,
           "wrong_intent": 1
         }
       },
-      "mean_ms": 1.9,
+      "mean_ms": 0.9,
       "per_intent": {
         "driver_season_stats": {
           "n": 10,
@@ -105,9 +105,9 @@
         },
         "out_of_scope": {
           "n": 10,
-          "precision": 0.857,
-          "recall": 0.6,
-          "f1": 0.706
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.778
         }
       },
       "errors": [
@@ -174,12 +174,6 @@
         {
           "id": "A50",
           "q": "What is the best restaurant in Monaco?",
-          "gold": "out_of_scope",
-          "pred": "REPHRASE"
-        },
-        {
-          "id": "A51",
-          "q": "Who won the 2022 FIFA World Cup?",
           "gold": "out_of_scope",
           "pred": "REPHRASE"
         },
@@ -254,13 +248,13 @@
     "embedding": {
       "method": "embedding",
       "n": 108,
-      "accuracy": 0.759,
-      "correct": 82,
-      "wrong_intent": 11,
+      "accuracy": 0.769,
+      "correct": 83,
+      "wrong_intent": 10,
       "rephrase": 15,
-      "macro_f1": 0.81,
+      "macro_f1": 0.82,
       "metric_accuracy_when_intent_correct": 0.882,
-      "oos_recall": 0.6,
+      "oos_recall": 0.7,
       "false_oos_on_in_scope": 1,
       "followup_accuracy": 0.714,
       "by_author": {
@@ -276,11 +270,11 @@
         },
         "Amr": {
           "n": 60,
-          "accuracy": 0.75,
-          "wrong_intent": 8
+          "accuracy": 0.767,
+          "wrong_intent": 7
         }
       },
-      "mean_ms": 126.6,
+      "mean_ms": 305.0,
       "per_intent": {
         "driver_season_stats": {
           "n": 10,
@@ -302,9 +296,9 @@
         },
         "constructor_performance": {
           "n": 10,
-          "precision": 0.889,
+          "precision": 1.0,
           "recall": 0.8,
-          "f1": 0.842
+          "f1": 0.889
         },
         "teammate_h2h": {
           "n": 8,
@@ -350,9 +344,9 @@
         },
         "out_of_scope": {
           "n": 10,
-          "precision": 0.857,
-          "recall": 0.6,
-          "f1": 0.706
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.778
         }
       },
       "errors": [
@@ -433,12 +427,6 @@
           "q": "What is the best restaurant in Monaco?",
           "gold": "out_of_scope",
           "pred": "circuit_info"
-        },
-        {
-          "id": "A51",
-          "q": "Who won the 2022 FIFA World Cup?",
-          "gold": "out_of_scope",
-          "pred": "constructor_performance"
         },
         {
           "id": "A52",

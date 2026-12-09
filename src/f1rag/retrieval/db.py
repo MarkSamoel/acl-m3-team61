@@ -54,20 +54,37 @@ def _plain(value: Any) -> Any:
     return value
 
 
+def _read(tx, cypher, params):
+    result = tx.run(cypher, params)
+    rows = [{k: _plain(v) for k, v in rec.items()} for rec in result]
+    return list(result.keys()), rows
+
+
 def run(cypher: str, params: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
-    """Execute a parameterised template. Returns (columns, rows)."""
+    """Execute a parameterised template in a managed READ transaction. Returns (columns, rows).
+    A free Aura instance sometimes drops idle connections ("defunct connection"): execute_read
+    retries transient errors itself, and if the pooled driver is dead we rebuild it once."""
     from neo4j import READ_ACCESS
-    try:
-        drv = _driver()
-    except GraphUnavailable:
-        raise
-    except Exception as e:                    # unreachable / auth failure
-        _driver.cache_clear()
-        raise GraphUnavailable(f"Cannot reach the knowledge graph: {type(e).__name__}") from e
-    with drv.session(database=env("NEO4J_DATABASE"), default_access_mode=READ_ACCESS) as s:
-        result = s.run(cypher, params)
-        rows = [{k: _plain(v) for k, v in rec.items()} for rec in result]
-        return list(result.keys()), rows
+    from neo4j.exceptions import ServiceUnavailable, SessionExpired
+    for attempt in range(2):
+        try:
+            drv = _driver()
+        except GraphUnavailable:
+            raise
+        except Exception as e:                    # unreachable / auth failure
+            _driver.cache_clear()
+            raise GraphUnavailable(f"Cannot reach the knowledge graph: {type(e).__name__}") from e
+        try:
+            with drv.session(database=env("NEO4J_DATABASE"), default_access_mode=READ_ACCESS) as s:
+                return s.execute_read(_read, cypher, params)
+        except (SessionExpired, ServiceUnavailable) as e:
+            try:
+                drv.close()
+            except Exception:
+                pass
+            _driver.cache_clear()
+            if attempt == 1:
+                raise GraphUnavailable(f"Cannot reach the knowledge graph: {type(e).__name__}") from e
 
 
 def ping() -> bool:
