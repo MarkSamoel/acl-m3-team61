@@ -99,3 +99,17 @@ def test_metrics():
     assert refused("The knowledge graph does not cover salaries. Norris scored 184 points.")
     assert not refused("Norris earned $184. The data does not cover more.")
     assert causal_flag("He finished third due to his grid slot") and not causal_flag("The model relies on grid")
+
+
+# ------------------------------------------------------------------ race named only by year
+@pytest.mark.parametrize("q,metric", [("who won the 2019 grand prix", "winner"), ("Who won the race in 2019?", "winner"),
+                                      ("podium of the 2021 race", "podium")])
+def test_result_question_without_race_routes_to_race_result(q, metric):
+    from f1rag.understand import classify_intent
+    d = classify_intent(q)
+    assert d.intent.label == "race_result" and d.metric == metric
+
+
+def test_non_f1_winner_question_is_not_a_race_question():
+    from f1rag.understand import classify_intent
+    assert classify_intent("Who won the 2022 FIFA World Cup?").intent.label != "race_result"

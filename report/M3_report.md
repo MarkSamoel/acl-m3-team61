@@ -110,10 +110,10 @@ The full write-up is in `report/03_intent_entities.md`. In short, both classifie
 
 | Metric (108 questions) | Rules (deployed) | Embedding (MiniLM, τ=0.20, δ=0.02) |
 |---|---|---|
-| Accuracy | **77.8 %** | 75.9 % |
+| Accuracy | **78.7 %** | 75.9 % |
 | Wrong route (dangerous) | **3** | 11 |
-| Asked to rephrase (safe) | 21 | 15 |
-| Macro-F1 | **0.849** | 0.810 |
+| Asked to rephrase (safe) | 20 | 15 |
+| Macro-F1 | **0.854** | 0.810 |
 | Follow-up accuracy | **85.7 %** | 71.4 % |
 | Time per message | **~2 ms** | ~0.9-1.7 s |
 
@@ -148,7 +148,7 @@ The **gold facts are the rows returned by the correct template at evaluation tim
 | prediction route | 2/2 |
 | **total** | **40/40**, route accuracy 1.00 |
 
-**Honest reading.** We wrote this set after fixing the integration problems below, so it shows that those fixes hold, not how the system does on unseen wording. The unseen-wording estimate is Member 1's 77.8 % on 108 outside questions.
+**Honest reading.** We wrote this set after fixing the integration problems below, so it shows that those fixes hold, not how the system does on unseen wording. The unseen-wording estimate is 78.7 % on Member 1's 108 outside questions (77.8 % before the M3 fix below).
 
 **Error analysis by stage.** These are the failures found while building and testing, with the fix for each:
 
@@ -158,6 +158,7 @@ The **gold facts are the rows returned by the correct template at evaluation tim
 | intent | "And who outqualified who?" (after an h2h question) | the weak OOS signal "no F1 words" fired before the follow-up check, so the question was refused | a message naming a metric of the cached intent is a follow-up |
 | intent | "How many career wins does **he** have?" | no driver entity, so no rule fired, so a rephrase was asked | on an unclear intent the pronoun is replaced with the cached driver and the message is re-classified (shown in the trace) |
 | entity | "How many podiums did **Leklerk** get in 2022?" | the typo hid the driver from the classifier, so a rephrase was asked before the typo check ran | a typo suggestion is checked first: "Did you mean Charles Leclerc?" → "yes" |
+| intent | "Who won the **2019 grand prix**?" | winner wording but no race named, so no rule was strong enough and a rephrase was asked | winner wording + season + a race word now routes to race_result, whose required race slot asks "Which race do you mean?"; a one-word reply ("german", "Monaco") is read as that Grand Prix. 108-set: 77.8 % → 78.7 %, wrong routes still 3 |
 | entity | "How many races did Ferrari win?" after a 2019 question | the new question silently inherited season 2019 | a new question inherits only *required name* slots; time slots are asked for ("Which season?") |
 | entity / cache | "What about Sainz?" in a Norris–Ricciardo h2h | correct behaviour: Sainz and Ricciardo were never teammates, so the answer is no data | none needed; kept as an empty-result example |
 | query | first pole template had no final `LIMIT` | broke the "LIMIT or aggregation" rule | `LIMIT 1` added, and a test now checks all 43 templates |
@@ -306,7 +307,7 @@ Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1
 | Metric false alarms ("March" the month read as March the team; "-9.1 pp" vs "down 9.1") | common-word stop list; sign-insensitive number match; first-sentence refusal rule | the metric agreed with a manual check of the flagged items |
 
 ## 9. Remaining limitations
-- **Rules need wording coverage.** 77.8 % on unseen phrasings; unclear wording costs a rephrase.
+- **Rules need wording coverage.** 78.7 % on unseen phrasings; unclear wording costs a rephrase.
 - **Points exclude sprint races,** because the M2 graph has no sprint data. The scope note says so, but totals from 2021 on differ from official standings.
 - **Free-tier limits.** OpenRouter allows about 50 free requests a day, and free models get rate-limited upstream. The app degrades to "API connection error" plus the facts, but a live demo should use one local model as Model B.
 - **The small local models** misread list rows and do not refuse insufficient context. Only the large model is reliable here.

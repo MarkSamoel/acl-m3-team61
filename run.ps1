@@ -39,12 +39,9 @@ switch ($Task) {
     "app"       { & $Py -m streamlit run app\streamlit_app.py @Rest }
     "kg"        { & $Py kg\load_kg.py @Rest }
     "templates" { & $Py scripts\check_templates.py @Rest }
-    "qa"        { & $Py eval
-un_qa_eval.py @Rest }
-    "llm"       { & $Py eval
-un_llm_eval.py @Rest }
-    "explain"   { & $Py eval
-un_explain_eval.py @Rest }
+    "qa"        { & $Py eval\run_qa_eval.py @Rest }
+    "llm"       { & $Py eval\run_llm_eval.py @Rest }
+    "explain"   { & $Py eval\run_explain_eval.py @Rest }
     "raters"    { & $Py eval\make_rater_sheet.py @Rest }
     "export-model" { & $Py scripts\export_m1_model.py @Rest }
     "python" { & $Py @Rest }

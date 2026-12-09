@@ -9,19 +9,19 @@
     "rules": {
       "method": "rules",
       "n": 108,
-      "accuracy": 0.778,
-      "correct": 84,
+      "accuracy": 0.787,
+      "correct": 85,
       "wrong_intent": 3,
-      "rephrase": 21,
-      "macro_f1": 0.849,
-      "metric_accuracy_when_intent_correct": 0.918,
+      "rephrase": 20,
+      "macro_f1": 0.854,
+      "metric_accuracy_when_intent_correct": 0.919,
       "oos_recall": 0.6,
       "false_oos_on_in_scope": 1,
       "followup_accuracy": 0.857,
       "by_author": {
         "AI-1": {
           "n": 24,
-          "accuracy": 0.792,
+          "accuracy": 0.833,
           "wrong_intent": 0
         },
         "AI-2": {
@@ -35,7 +35,7 @@
           "wrong_intent": 1
         }
       },
-      "mean_ms": 1.6,
+      "mean_ms": 1.9,
       "per_intent": {
         "driver_season_stats": {
           "n": 10,
@@ -69,9 +69,9 @@
         },
         "race_result": {
           "n": 10,
-          "precision": 0.778,
-          "recall": 0.7,
-          "f1": 0.737
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
         },
         "circuit_info": {
           "n": 8,
@@ -190,12 +190,6 @@
           "pred": "REPHRASE"
         },
         {
-          "id": "X11",
-          "q": "who got fastest lap at spa 2021",
-          "gold": "race_result",
-          "pred": "REPHRASE"
-        },
-        {
           "id": "X14",
           "q": "who has the most wins there?",
           "gold": "circuit_info",
@@ -286,7 +280,7 @@
           "wrong_intent": 8
         }
       },
-      "mean_ms": 944.2,
+      "mean_ms": 126.6,
       "per_intent": {
         "driver_season_stats": {
           "n": 10,

@@ -211,6 +211,11 @@ def handle(message: str, s: Session, model_ids: list[str], few_shot: bool = True
             d = classify_intent(message, p.intent, p.metric)
             if d.intent.label in (None, "out_of_scope") or d.intent.is_followup:
                 res = extract_entities(message, p.entities, followup=True)
+                if p.clar.slot == "race" and "grand prix" not in message.lower():
+                    # "Which race?" -> "german" / "Italian.": try the reply as "<reply> grand prix" first
+                    gp = extract_entities(f"{message.strip(' .?!')} grand prix", p.entities, followup=True)
+                    if gp.clarification is None and gp.entities.race is not None:
+                        res = gp
                 if res.clarification is None and res.entities.named_slots():
                     s.intent, s.metric, s.entities = p.intent, p.metric, p.entities
                     turn = _continue(message, s, p.intent, p.metric, res.entities, True,

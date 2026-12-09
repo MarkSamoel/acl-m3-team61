@@ -196,6 +196,11 @@ def classify_rules(message: str, mentions: Mentions | None = None) -> RuleResult
         add("race_result", 2, "race named")
         if has["result"]:
             add("race_result", 3, "winner/podium/result wording")
+    elif (has["result"] and m.season is not None and not n_drv and not re.search(r"\bmost\b", t)
+          and (circ or re.search(r"\b(grand prix|gp|race|f1|formula)\b", t))):
+        # "who won the 2019 grand prix": a race question with the race missing -> ask "Which race?"
+        # (with a circuit, "who won at Monza in 2021", the race is derived from circuit + season)
+        add("race_result", 3.5, "winner/result wording + season, race not named")
 
     # --- circuit info
     if circ and not n_drv and not race:
