@@ -145,9 +145,23 @@ def _known_names() -> dict[str, str]:
 ALWAYS_OK = {1950, 2024, 2011, 2004, 2006, 1994, 2021, 60, 1, 2, 3, 100}
 
 
-def faithfulness(answer: str, context: str) -> tuple[bool, list[str]]:
-    """Unsupported numbers / names in the answer (absent from the full prompt context)."""
+def _rounded_forms(nums: set[float]) -> set[float]:
+    """Explanations may say 'roughly how much' (brief §4c): a context value may appear rounded to
+    0 or 1 decimals, and a 0-1 rate/probability as a percentage (0.29 -> 29 %, 0.751 -> 75 %).
+    A value the model COMPUTED itself (a sum, a difference) is still not in this set."""
+    out = set()
+    for n in nums:
+        for v in ((n, n * 100) if abs(n) <= 1 else (n,)):
+            out |= {round(v, 3), round(v, 1), float(round(v))}
+    return out
+
+
+def faithfulness(answer: str, context: str, rounding: bool = False) -> tuple[bool, list[str]]:
+    """Unsupported numbers / names in the answer (absent from the full prompt context).
+    rounding=True (prediction explanations only) also accepts rounded / percentage forms."""
     c_norm, c_nums = norm(context), numbers_in(context)
+    if rounding:
+        c_nums = _rounded_forms(c_nums)
     extra = []
     for n in numbers_in(answer):
         if n in ALWAYS_OK or _num_ok(n, c_nums):

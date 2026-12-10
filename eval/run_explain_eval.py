@@ -47,7 +47,7 @@ def main():
         for m in a.models.split(","):
             ans = explain(p, fr.values, fr.source, f"{name} at the {year} {gp}", facts, m, use_cache=True)
             fid, miss = explanation_fidelity(ans.text, p.top_positive + p.top_negative) if ans.ok else (None, [])
-            faithful, extra = faithfulness(ans.text, ans.prompt) if ans.ok else (None, [])
+            faithful, extra = faithfulness(ans.text, ans.prompt, rounding=True) if ans.ok else (None, [])
             rows.append({"case": f"{name} {year} {gp}", "overrides": ov, "probability": round(p.probability, 3),
                          "predicted": p.predicted_class, "actual_finish": info["actual_finish"], "model": m,
                          "ok": ans.ok, "fidelity_top3": fid, "missing_top": "; ".join(miss),

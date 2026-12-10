@@ -151,6 +151,9 @@ def _local_model(name: str):
     os.environ.setdefault("HF_HOME", str(CACHE_DIR / "hf"))
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    folder = CACHE_DIR / "models" / name.replace("/", "--")   # plain-folder copy (resumable curl download)
+    if (folder / "config.json").exists():
+        name = str(folder)
     tok = AutoTokenizer.from_pretrained(name)
     gpu = torch.cuda.is_available()          # RTX GPU: ~1-3 s per answer; CPU: ~40 s
     model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float16 if gpu else "auto")
