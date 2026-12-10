@@ -214,7 +214,8 @@ Deployed prompt (few-shot, task v2), identical rows for every model:
 | model | answers (40) | API errors | correctness | fully correct % | faithful % | refusal on 5 probes % | mean latency s | mean tokens in | mean tokens out | explanation fidelity | causal wording % |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Qwen/Qwen2.5-1.5B-Instruct | 40 | 0 | 0.873 | 80.0 | 95.0 | 20.0 | 3.67 | 2658.2 | 53.5 | 1.0 | 33.333 |
-| nvidia/nemotron-3-ultra-550b-a55b:free | 40 | 0 | 1.0 | 100.0 | 100.0 | 100.0 | 7.54 | 2690.2 | 230.1 |  |  |
+| ibm-granite/granite-3.1-2b-instruct | 40 | 0 | 0.975 | 95.0 | 100.0 | 20.0 | 11.14 | 2921.2 | 57.2 | 1.0 | 66.667 |
+| nvidia/nemotron-3-ultra-550b-a55b:free | 40 | 0 | 1.0 | 100.0 | 100.0 | 100.0 | 7.54 | 2690.2 | 230.1 | 1.0 | 16.667 |
 
 Explanation fidelity and causal wording come from the 6 prediction-explanation cases (§6).
 <!-- /LLM_TABLE -->
@@ -233,7 +234,16 @@ Same model (Qwen 1.5B), same rows, same 40 questions and 5 probes:
 | zero-shot v2 | **1.000** | **100 %** | 92.5 % | 0 % | 500 | 3.3 s |
 | few-shot v2 | 0.873 | 80.0 % | 95.0 % | 20 % | 2658 | 3.7 s |
 
-- **Zero vs few-shot (difference).** For the 1.5B model, few-shot examples *raised* faithfulness (92.5 → 95 %) and refusal (0 → 20 %), and fixed number formatting: zero-shot wrote "six", few-shot copied "6". They *lowered* correctness (0.99 → 0.89), because the small model copied the examples' style and dropped second values (e.g. it named only the h2h leader). Few-shot also costs 3.6–5× more input tokens.
+Same comparison on a second model (Granite 2B), same rows, task v2:
+
+| Granite 2B, task v2 | correctness | fully correct | faithful | refusal on probes | tokens in | latency |
+|---|---|---|---|---|---|---|
+| zero-shot | 0.994 | 97.5 % | 87.5 % | 20 % | 553 | 23.4 s* |
+| few-shot | 0.975 | 95.0 % | **100 %** | 20 % | 2921 | 11.1 s |
+
+\* the zero-shot run shared the GPU with the running app; latencies of the two local models are only roughly comparable.
+
+- **Zero vs few-shot (difference).** On both small models the pattern is the same: worked examples **raise faithfulness** (Qwen 92.5 → 95 %, Granite 87.5 → 100 %) and cost a little correctness (Qwen 1.00 → 0.87, Granite 0.99 → 0.98) and 4-5× more input tokens. Granite follows the examples' style without dropping values, so its correctness loss is much smaller than Qwen's. For the 1.5B model, few-shot examples *raised* faithfulness (92.5 → 95 %) and refusal (0 → 20 %), and fixed number formatting: zero-shot wrote "six", few-shot copied "6". They *lowered* correctness (0.99 → 0.89), because the small model copied the examples' style and dropped second values (e.g. it named only the h2h leader). Few-shot also costs 3.6–5× more input tokens.
 - **Weakest metric on the first run:** refusal on insufficient context (0-20 %). The small model reused other numbers: "Norris earned $184.00" (his points), "Bottas made 16 overtakes" (places gained).
 - **Improvement applied:** task v2 adds an explicit first-step check, forbids reusing numbers and computing new ones, and adds two more refusal examples to the few-shot set. These use *different* quantities (laps led, engine supplier) from the probes, so as not to teach to the test.
 - **Before → after (Qwen 1.5B):** refusal 0 → 0 % zero-shot and 20 → 20 % few-shot (no change). Correctness 0.988 → **1.000** zero-shot, from the "no new numbers" rule.
@@ -243,7 +253,7 @@ Same model (Qwen 1.5B), same rows, same 40 questions and 5 probes:
 `run.bat raters` writes `eval/results/rater_sheet.csv` and prints the items. It has 40 questions × 3 models = 120 answers, each with empty **1–5 fluency** columns for **two raters** and an automatic **causal-language flag** that the raters may correct. The scores are filled in by hand, and the fluency rubric is in the script header.
 
 <!-- RATER_NOTE -->
-Items: 80 (2 models × 40 questions). Automatic causal-language flag on grounded answers: Qwen2.5-1.5B-Instruct 40.0%, nemotron-3-ultra-550b-a55b:free 60.0%.
+Items: 120 (3 models × 40 questions). Automatic causal-language flag on grounded answers: Qwen2.5-1.5B-Instruct 40.0%, granite-3.1-2b-instruct 15.0%, nemotron-3-ultra-550b-a55b:free 60.0%.
 Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1to5`, `rater2_fluency_1to5`), then rerun this script.
 <!-- /RATER_NOTE -->
 
@@ -265,12 +275,34 @@ Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1
 | case | overrides | probability | predicted | actual_finish | model | fidelity_top3 | causal_language | top_up | top_down |
 |---|---|---|---|---|---|---|---|---|---|
 | Max Verstappen 2023 Bahrain Grand Prix |  | 0.714 | podium | 1 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | False | qualifying_position +42.83pp, grid +41.83pp, driver_last5_podium_rate +13.39pp | year -8.88pp, driver_points_before_race -4.51pp, q1_missing -0.89pp |
+| Max Verstappen 2023 Bahrain Grand Prix |  | 0.714 | podium | 1 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | False | qualifying_position +42.83pp, grid +41.83pp, driver_last5_podium_rate +13.39pp | year -8.88pp, driver_points_before_race -4.51pp, q1_missing -0.89pp |
+| Max Verstappen 2023 Bahrain Grand Prix |  | 0.714 | podium | 1 | ibm-granite/granite-3.1-2b-instruct | 1.0 | True | qualifying_position +42.83pp, grid +41.83pp, driver_last5_podium_rate +13.39pp | year -8.88pp, driver_points_before_race -4.51pp, q1_missing -0.89pp |
 | Lando Norris 2024 Miami Grand Prix | {'grid': 5} | 0.175 | not podium | 1 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | False | qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp | year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp |
+| Lando Norris 2024 Miami Grand Prix | {'grid': 5} | 0.175 | not podium | 1 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | True | qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp | year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp |
+| Lando Norris 2024 Miami Grand Prix | {'grid': 5} | 0.175 | not podium | 1 | ibm-granite/granite-3.1-2b-instruct | 1.0 | True | qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp | year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp |
 | Pierre Gasly 2023 Monaco Grand Prix |  | 0.036 | not podium | 7 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | True | qualifying_position +1.93pp, grid +1.85pp, round +0.68pp | year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp |
+| Pierre Gasly 2023 Monaco Grand Prix |  | 0.036 | not podium | 7 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | False | qualifying_position +1.93pp, grid +1.85pp, round +0.68pp | year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp |
+| Pierre Gasly 2023 Monaco Grand Prix |  | 0.036 | not podium | 7 | ibm-granite/granite-3.1-2b-instruct | 1.0 | False | qualifying_position +1.93pp, grid +1.85pp, round +0.68pp | year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp |
 | Charles Leclerc 2023 Monaco Grand Prix | {'qualifying_position': 6} | 0.112 | not podium | 6 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | False | qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp | year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp |
+| Charles Leclerc 2023 Monaco Grand Prix | {'qualifying_position': 6} | 0.112 | not podium | 6 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | False | qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp | year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp |
+| Charles Leclerc 2023 Monaco Grand Prix | {'qualifying_position': 6} | 0.112 | not podium | 6 | ibm-granite/granite-3.1-2b-instruct | 1.0 | True | qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp | year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp |
 | Lewis Hamilton 2021 British Grand Prix |  | 0.751 | podium | 1 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | True | qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp | year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp |
+| Lewis Hamilton 2021 British Grand Prix |  | 0.751 | podium | 1 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | False | qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp | year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp |
+| Lewis Hamilton 2021 British Grand Prix |  | 0.751 | podium | 1 | ibm-granite/granite-3.1-2b-instruct | 1.0 | True | qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp | year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp |
 | Fernando Alonso 2023 Bahrain Grand Prix |  | 0.095 | not podium | 3 | Qwen/Qwen2.5-1.5B-Instruct | 1.0 | False | qualifying_position +6.22pp, grid +6.06pp, round +3.33pp | year -5.09pp, driver_points_before_race -2.19pp, constructor_career_podium_rate -2.17pp |
+| Fernando Alonso 2023 Bahrain Grand Prix |  | 0.095 | not podium | 3 | nvidia/nemotron-3-ultra-550b-a55b:free | 1.0 | False | qualifying_position +6.22pp, grid +6.06pp, round +3.33pp | year -5.09pp, driver_points_before_race -2.19pp, constructor_career_podium_rate -2.17pp |
+| Fernando Alonso 2023 Bahrain Grand Prix |  | 0.095 | not podium | 3 | ibm-granite/granite-3.1-2b-instruct | 1.0 | False | qualifying_position +6.22pp, grid +6.06pp, round +3.33pp | year -5.09pp, driver_points_before_race -2.19pp, constructor_career_podium_rate -2.17pp |
 <!-- /EXPLAIN_TABLE -->
+
+**Three models on the same 6 cases** (same prompt, same SHAP values and graph facts):
+
+| model | fidelity (top-3 named) | faithful | causal wording | mean latency |
+|---|---|---|---|---|
+| Nemotron 3 Ultra | 1.00 | 66.7 % | 16.7 % | 32.0 s |
+| Granite 3.1 2B | 1.00 | 83.3 % | 66.7 % | 55.2 s |
+| Qwen2.5 1.5B | 1.00 | 100 % | 33.3 % | 23.3 s |
+
+Every model names the three largest contributions. The differences are in *how* they talk about them: Nemotron writes the most fluent, non-causal text but sometimes does its own arithmetic (it summed two contributions into "1.2 pp combined", and averaged 6.62 and 6.4 pp into "6.5 each"), which the faithfulness check correctly flags; Granite speculates about *why* a feature matters ("This could be due to the new regulations", "due to the team's familiarity with the track"; Hamilton 2021: "This high probability is largely due to several key factors"). That is both causal wording, which the brief forbids, and a reason that is not in the context. The number check cannot see such invented reasons, so the causal flag is the metric that catches them (4 of 6 Granite explanations). Explanation faithfulness accepts a context value rounded or written as a percentage (0.29 → "29 %"), because the brief asks for "roughly how much"; a number the model computed itself is still flagged.
 
 - **Fidelity:** the share of the three largest |SHAP| features that the explanation names.
 - **Causal flag:** wording such as "due to", "causes", "leads to".
@@ -315,4 +347,5 @@ Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1
 - **The small local models** misread list rows and do not refuse insufficient context. Only the large model is reliable here.
 - **Raw Results rows.** The M2 graph keeps the raw `results` rows, including 1950s shared drives, while M1 features deduplicate. A few 1950s counts in the graph can therefore differ by one from M1-style counts.
 - **The podium model is M1's Logistic Regression.** It cannot know about car upgrades or weather; an explanation describes model reliance, not causes. "What if" rows use the driver's latest team and median grid/qualifying unless the user sets them.
+- **Explanations by small models speculate.** Granite 2B adds reasons that are not in the context ("due to the new regulations"). The number check cannot catch an invented reason; only the causal-wording flag and the human raters do. A sentence-level check against the context, or using the large model for explanations, would be needed.
 - **Future work:** an LLM-judge for fluency to complement the two human raters; graph-backed entity linking (aliases from Neo4j rather than CSVs); a guard that compares the quantity asked with the template's columns before the LLM call, which would refuse probes even for small models.

@@ -13,6 +13,17 @@ Max Verstappen 2023 Bahrain Grand Prix,{},0.714,podium,1,local/Qwen/Qwen2.5-1.5B
 
 The model relied heavily on his starting grid position, qualifying position, and recent race results. It did not predict a podium based solely on the year or his season points but rather considered these factors relative to his overall history and current form."
 Max Verstappen 2023 Bahrain Grand Prix,{},0.714,podium,1,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,True,1.0,,True,,False,34.71,876,789,"qualifying_position +42.83pp, grid +41.83pp, driver_last5_podium_rate +13.39pp","year -8.88pp, driver_points_before_race -4.51pp, q1_missing -0.89pp","The model gives Verstappen a 71.4% podium chance. Starting from pole — grid P1 and qualifying P1 — pushed the estimate up strongly, by about +41.8 and +42.8 percentage points respectively. His recent form (80% podium rate over his last five races) added +13.4 pp, and being the season opener (round 1) contributed +10.4 pp. Factors pulling the probability down: the 2023 season marker (-8.9 pp), zero pre-race season points (-4.5 pp), the presence of a Q1 time (-0.9 pp), and his 163 prior starts (-0.4 pp). Context: before this race, Verstappen had two Bahrain podiums in nine starts but no wins, and Red Bull had scored 51 podiums in 88 starts since 2021. The model weighs grid and qualifying position most heavily overall."
+Max Verstappen 2023 Bahrain Grand Prix,{},0.714,podium,1,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,True,,True,58.95,947,350,"qualifying_position +42.83pp, grid +41.83pp, driver_last5_podium_rate +13.39pp","year -8.88pp, driver_points_before_race -4.51pp, q1_missing -0.89pp","Alright, let's break down the prediction for Max Verstappen at the 2023 Bahrain Grand Prix. The model, using Logistic Regression, has estimated a 71.4% chance of him securing a podium finish.
+
+Several factors have significantly influenced this prediction, pushing it up. Firstly, Max's starting grid position of 1 is a major boost, adding approximately 42.8 percentage points to the podium probability. This is a testament to his strong starting position, often a key to a successful race.
+
+Secondly, his qualifying position of 1 also plays a crucial role, contributing around 41.8 percentage points. This indicates that the model trusts his performance in qualifying, a critical phase where drivers set their grid position.
+
+Thirdly, Max's recent form is a significant factor. In his last five races, he's secured an impressive 80% podium rate, adding about 13.4 percentage points to the prediction. This shows his consistent ability to perform well in recent races.
+
+Lastly, the race's location at Bahrain International Circuit, being the first race of the season, adds 10.4 percentage points to the podium probability. This could be due to the team's familiarity with the track or the driver's past performance there.
+
+On the flip side, a few factors have pulled the probability down. The model assumes a slight disadvantage for racing in 2023, reducing the estimate by 8.9 percentage points. Additionally, Max's current season"
 Lando Norris 2024 Miami Grand Prix,{'grid': 5},0.175,not podium,1,local/Qwen/Qwen2.5-1.5B-Instruct,True,1.0,,True,,False,23.84,858,309,"qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp","year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp","The model predicts that Lando Norris has a 17.5% chance of finishing in the top three at the 2024 Miami Grand Prix. This prediction was made using logistic regression with a decision threshold set at 0.29. The key factors influencing this prediction include:
 
 - **Qualifying Position**: Norris finished 5th in qualifying, pushing his predicted podium probability up by approximately 11.1 percentage points.
@@ -27,6 +38,17 @@ However, several factors negatively impacted the prediction:
 
 Overall, while Norris showed promising form leading into the race, the combination of positive seasonal indicators and specific qualifying positions outweighed these negatives, resulting in the model predicting a relatively low chance of him securing a podium spot."
 Lando Norris 2024 Miami Grand Prix,{'grid': 5},0.175,not podium,1,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,True,1.0,,True,,True,18.87,881,627,"qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp","year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp","The model gives Lando Norris a 17.5% podium chance at the 2024 Miami GP — below the 29% threshold, so it classifies him as a non-podium finisher. Starting fifth on the grid and qualifying fifth are the biggest positive signals, pushing the estimate up roughly 11 and 11 percentage points respectively. His recent form (40% podium rate over the last five races) adds about 3 pp, and the early-season round number adds another 3 pp. On the downside, the model weighs the 2024 season heavily, pulling the probability down by about 9 pp, while McLaren's long race history and a clean Q1-time flag each shave off a little more. Context: Norris had never podiumed in two previous Miami starts (best P17), though he arrived on a strong run with podiums in China and Australia. The model reflects patterns in the data, not causation — grid position and recent form help the estimate, but they don't guarantee a top-three finish."
+Lando Norris 2024 Miami Grand Prix,{'grid': 5},0.175,not podium,1,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,True,,True,32.81,951,350,"qualifying_position +11.12pp, grid +10.82pp, driver_last5_podium_rate +3.02pp","year -9.09pp, constructor_prior_entries -1.48pp, q1_missing -0.64pp","Alright, let's break down the prediction for Lando Norris at the 2024 Miami Grand Prix. The model, using Logistic Regression, has estimated a 17.5% chance of him securing a podium position. This prediction is based on several factors, both favorable and challenging.
+
+Firstly, the model considers Norris's starting grid position as 5, which is crucial. This position, along with his qualifying position of 5, has pushed the podium probability up by approximately 11.1 percentage points. This means that starting from the fifth row and qualifying in the fifth spot gives Norris a significant advantage.
+
+Secondly, Norris's recent form is a significant boost. His podium rate in the last five races stands at 40%, contributing an additional 3.0 percentage points to the prediction. This indicates that he's been consistently strong in recent races, which the model values highly.
+
+The round of the season also plays a role, with Miami being the sixth race of the season. This has added 2.9 percentage points to the podium probability, suggesting that Norris might thrive in this particular round.
+
+However, the model also takes into account some less favorable factors. The year 2024, being the current season, has pulled the probability down by 9.1 percentage points. This could be due to various factors, including new regulations or unfamiliarity with the new car.
+
+McLaren's history, with 1885 car entries and a"
 Pierre Gasly 2023 Monaco Grand Prix,{},0.036,not podium,7,local/Qwen/Qwen2.5-1.5B-Instruct,True,1.0,,True,,True,17.56,846,237,"qualifying_position +1.93pp, grid +1.85pp, round +0.68pp","year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp","The model predicts that Pierre Gasly has a 3.6% chance of finishing in the top three at the Monaco Grand Prix. This prediction was made using logistic regression with a decision threshold set at 0.29. The key factors influencing this prediction include:
 
 - **Qualifying Position**: Higher positions increase the likelihood of a podium. In this case, both Gasly’s qualifying position (7th) and his starting grid position (7th) contribute significantly (+1.9 pp each). 
@@ -36,6 +58,19 @@ Pierre Gasly 2023 Monaco Grand Prix,{},0.036,not podium,7,local/Qwen/Qwen2.5-1.5
 
 Overall, the model places more emphasis on starting grid position, qualifying position, season, and the round of the race compared to other factors such as the team's history or past performances."
 Pierre Gasly 2023 Monaco Grand Prix,{},0.036,not podium,7,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,True,1.0,,False,number 1.2,False,34.96,870,821,"qualifying_position +1.93pp, grid +1.85pp, round +0.68pp","year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp","The model gives Gasly a 3.6% podium chance, well below the 29% threshold, so it predicts no podium. Qualifying and starting 7th each pushed the estimate up about 1.9 percentage points, while the early-season round (Round 6) added 0.7 pp. However, the 2023 season context pulled the probability down 2.1 pp, Alpine’s low 2% historical podium rate subtracted 0.8 pp, and Gasly’s modest 8 season points plus zero podiums in his last five races cut another 1.2 pp combined. The model weighs grid and qualifying positions most heavily overall. Before this race, Gasly had four Monaco starts with a best finish of fifth and no podiums, while Alpine had scored only two podiums in 98 starts since 2021, reinforcing the low outlook."
+Pierre Gasly 2023 Monaco Grand Prix,{},0.036,not podium,7,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,True,,False,77.56,950,350,"qualifying_position +1.93pp, grid +1.85pp, round +0.68pp","year -2.13pp, constructor_career_podium_rate -0.82pp, driver_points_before_race -0.69pp","Alright, let's break down the prediction for Pierre Gasly at the 2023 Monaco Grand Prix using our Logistic Regression model.
+
+The model considers several factors, or 'features', to estimate the likelihood of Gasly securing a podium. These features are based on his performance, the car's history, and the race context.
+
+Firstly, the model values Gasly's starting grid position and qualifying position highly, both set at 7. This means the car started and qualified well, which typically boosts the chances of a podium finish. These factors individually contribute about 1.9 percentage points to the podium probability.
+
+The round of the season also plays a role, with Monaco being the sixth race of the season. This context, along with the team's 98 previous car entries, adds another 0.1 percentage points to the estimate.
+
+However, the model takes a more cautious view of the current season, 2023, which has a historical podium rate of 2%. This factor alone reduces the podium probability by 0.8 percentage points.
+
+Gasly's recent form is another consideration. He's had no podiums in his last five races and only one win in his 4 starts at Monaco. This lack of recent success, along with his current season points (8 out of 100), further lowers the podium probability by 0.7 percentage points.
+
+Lastly, the team's historical podium rate and points total also weigh against a podium finish, reducing the estimate"
 Charles Leclerc 2023 Monaco Grand Prix,{'qualifying_position': 6},0.112,not podium,6,local/Qwen/Qwen2.5-1.5B-Instruct,True,1.0,,True,,False,25.26,849,350,"qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp","year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp","The model predicts that Charles Leclerc has a 11.2% chance of finishing in the top three at the Monaco Grand Prix. This prediction was made using logistic regression with a decision threshold set at 0.29. The key factors influencing this prediction include:
 
 - **Qualifying Position**: Higher positions increase the likelihood of a podium. In this case, qualifying position 6 pushes the probability up by approximately 6.6 percentage points.
@@ -51,6 +86,19 @@ However, several factors also slightly reduce the predicted probability:
 
 Overall, while the model considers multiple factors, the combination of high qualifying positions, strong team support, and favorable seasonal conditions"
 Charles Leclerc 2023 Monaco Grand Prix,{'qualifying_position': 6},0.112,not podium,6,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,True,1.0,,False,number 6.5,False,32.48,866,765,"qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp","year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp","The model gives Leclerc an 11.2% podium chance, classifying him as a non-podium finisher. Starting from a baseline, his qualifying and grid position of 6th each pushed the estimate up by about 6.5 percentage points. Ferrari’s long-term podium rate (34%) added roughly 2.9 points, and the early-season round number contributed 2.0 points. On the other side, the 2023 season context pulled the probability down by 5.9 points, while Ferrari’s extensive race history (2,335 entries) subtracted 1.4 points. Leclerc’s modest 27 season points and the presence of a Q1 time each shaved off less than a point. Before this race, Leclerc had never podiumed in four Monaco starts (best P4), and Ferrari had scored 26 podiums in 98 starts since 2021. The model weighs grid and qualifying position most heavily overall."
+Charles Leclerc 2023 Monaco Grand Prix,{'qualifying_position': 6},0.112,not podium,6,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,True,,True,32.05,945,350,"qualifying_position +6.62pp, grid +6.4pp, constructor_career_podium_rate +2.9pp","year -5.86pp, constructor_prior_entries -1.4pp, driver_points_before_race -0.67pp","Alright, let's break down the prediction for Charles Leclerc at the 2023 Monaco Grand Prix using our Logistic Regression model.
+
+The model considers several factors that influence the likelihood of a podium finish. Starting grid position and qualifying position are key, with both being at the front (6th place). This gives Leclerc a strong start, pushing the podium probability up by approximately 6.6 percentage points.
+
+Qualifying performance also plays a significant role, as Leclerc secured the 6th spot in qualifying. This, too, contributes positively to the podium chances, adding another 6.4 percentage points.
+
+The team's historical performance is another crucial factor. Ferrari, with a 34% podium rate, has a strong record, pushing the estimate up by 2.9 percentage points.
+
+However, the model also takes into account some less favorable conditions. The year 2023, while not a disadvantage, does pull the podium probability down by 5.9 percentage points. This could be due to the new regulations or other factors unique to this season.
+
+Leclerc's current season points (27) and Ferrari's points before this race (67) also weigh on the prediction, reducing the chances by 0.7 and 1.4 percentage points, respectively.
+
+Lastly, the model considers the number of previous car entries and the absence of a Q1 time flag. Both factors, though minor, contribute to a slight decrease in the podium probability by"
 Lewis Hamilton 2021 British Grand Prix,{},0.751,podium,1,local/Qwen/Qwen2.5-1.5B-Instruct,True,1.0,,True,,True,16.22,858,227,"qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp","year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp","Lewis Hamilton predicted to be on the podium at the 2021 British Grand Prix based on his performance and team history. The model considers several factors:
 
 - **Qualifying Position**: Higher positions increase the likelihood of a podium. For example, being in the top three increases the chance significantly.
@@ -61,6 +109,23 @@ Lewis Hamilton 2021 British Grand Prix,{},0.751,podium,1,local/Qwen/Qwen2.5-1.5B
 
 The model predicts a 75.1% chance of a podium, influenced by these factors. It leans heavily on starting grid position, qualifying position, season points, and team history. However, some external variables like the year and team's points count slightly reduce the likelihood. Overall, the model suggests a strong chance of a podium for Lewis Hamilton at the British Grand Prix."
 Lewis Hamilton 2021 British Grand Prix,{},0.751,podium,1,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,True,1.0,,True,,False,21.33,883,617,"qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp","year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp","The model gives Hamilton a 75% podium chance. Qualifying on pole (P1) pushed the estimate up by 42.5 percentage points, while starting P2 on the grid added another 37.5 pp. His 150 season points contributed +15 pp, and Mercedes' 51% historical podium rate added +12.9 pp. Factors pulling the probability down include the 2021 season context (−6.7 pp), the team's 242 season points (−1.2 pp), his 275 career entries (−1.1 pp), and having a valid Q1 time (−0.8 pp). Before this race, Hamilton had 11 podiums from 15 Silverstone starts, including seven wins. Mercedes had scored 68 podiums from 94 starts since 2019. The model weighs grid and qualifying position most heavily across all races."
+Lewis Hamilton 2021 British Grand Prix,{},0.751,podium,1,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,False,number 4,True,37.21,955,350,"qualifying_position +42.53pp, grid +37.48pp, driver_points_before_race +15.0pp","year -6.66pp, constructor_points_before_race -1.22pp, driver_prior_starts -1.09pp","Alright, let's break down the prediction for Lewis Hamilton at the 2021 British Grand Prix. The model, using Logistic Regression, has estimated a 75.1% chance of Hamilton securing a podium finish. This high probability is largely due to several key factors:
+
+1. **Qualifying Position**: Hamilton started from the second spot, which is a significant boost, adding approximately 42.5 percentage points to the podium probability.
+
+2. **Starting Grid Position**: Starting from the second position again, this time, adds another 37.5 percentage points to the prediction.
+
+3. **Driver's Season Points Before the Race**: Hamilton entered the race with 150 points, which is a strong indicator of his form and motivation, contributing around 15 percentage points.
+
+4. **Team's Historical Podium Rate**: Mercedes, Hamilton's team, has a historical podium rate of 51%, which also contributes positively, by about 12.9 percentage points.
+
+On the flip side, a few factors slightly pull down the prediction:
+
+1. **Season (Year)**: The current season, 2021, is assumed to be slightly less favorable, subtracting about 6.7 percentage points.
+
+2. **Team's Season Points Before the Race**: Mercedes' 242 points before this race are a bit of a drag, reducing the estimate by 1.2 percentage points.
+
+3. **Driver's Previous Race Entries"
 Fernando Alonso 2023 Bahrain Grand Prix,{},0.095,not podium,3,local/Qwen/Qwen2.5-1.5B-Instruct,True,1.0,,True,,False,24.83,844,350,"qualifying_position +6.22pp, grid +6.06pp, round +3.33pp","year -5.09pp, driver_points_before_race -2.19pp, constructor_career_podium_rate -2.17pp","The model predicts that Fernando Alonso has a 9.5% chance of finishing in the top three at the 2023 Bahrain Grand Prix. This prediction was made using logistic regression with a decision threshold set at 0.29. The key factors influencing this prediction were:
 
 - **Qualifying Position**: Higher qualifying positions increase the likelihood of a podium. In this case, a qualifying position of 5 boosted the probability by approximately 6.2 percentage points.
@@ -78,3 +143,16 @@ Fernando Alonso 2023 Bahrain Grand Prix,{},0.095,not podium,3,openrouter/nvidia/
 However, several factors dragged the probability down. The 2023 season indicator subtracted 5.1 points, reflecting the model’s baseline for this new campaign. Zero driver and team season points before the race each cost about 2.2 points. Aston Martin’s low historical podium rate (1%) took another 2.2 points, and Alonso’s 0% podium rate over his last five races removed 1.3 points.
 
 Context: Alonso had three previous Bahrain wins, but Aston Martin had managed just one podium in 88 starts since 2021. The model weighs the team’s recent form and the unknowns of a new season heavily against his strong grid slot."
+Fernando Alonso 2023 Bahrain Grand Prix,{},0.095,not podium,3,local/ibm-granite/granite-3.1-2b-instruct,True,1.0,,True,,False,92.83,947,350,"qualifying_position +6.22pp, grid +6.06pp, round +3.33pp","year -5.09pp, driver_points_before_race -2.19pp, constructor_career_podium_rate -2.17pp","Alright, let's break down the prediction for Fernando Alonso at the 2023 Bahrain Grand Prix using our Logistic Regression model.
+
+The model considers several factors, or 'features', to estimate the likelihood of Alonso securing a podium. These features are based on his performance, the car's history, and the race context.
+
+Firstly, the model values Alonso's starting grid position and qualifying position highly. In this case, both are at the 5th spot, which contributes a significant 6.2 percentage points to the podium probability. This is a strong indication that the model trusts Alonso's starting position and his qualifying performance.
+
+The round of the season also plays a crucial role, with Bahrain being the first race of the season. This context adds 3.3 percentage points to the podium estimate, suggesting the model values the early-season races more.
+
+However, the model doesn't look favorably at the current season (2023) or Alonso's season points before this race, which are both marked as 0. These factors push the podium probability down by 5.1 and 2.2 percentage points, respectively.
+
+The team's historical podium rate and Alonso's recent form are also considered, but they don't significantly influence the prediction. The team's rate is 1%, and Alonso's last five races have yielded no podiums, contributing -2.2 and -1.3 percentage points, respectively.
+
+Lastly, the model takes"

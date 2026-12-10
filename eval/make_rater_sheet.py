@@ -23,6 +23,8 @@ OUT = ROOT / "eval" / "results"
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Windows console: model text has non-ASCII dashes
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", default="few")
     ap.add_argument("--task", default="v2")

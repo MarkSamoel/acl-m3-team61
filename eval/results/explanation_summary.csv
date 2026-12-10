@@ -1,3 +1,4 @@
 model,cases,fidelity_mean,faithful_pct,causal_pct,latency_mean_s,tokens_in_mean,tokens_out_mean
 local/Qwen/Qwen2.5-1.5B-Instruct,6,1.0,100.0,33.333,23.33,852.167,287.667
+local/ibm-granite/granite-3.1-2b-instruct,6,1.0,83.333,66.667,55.235,949.167,350.0
 openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,6,1.0,66.667,16.667,31.972,874.0,662.833

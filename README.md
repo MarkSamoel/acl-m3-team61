@@ -39,6 +39,7 @@ Model ids:
 - `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`
 - `openrouter/meta/muse-ember-1.1:free`
 - `local/Qwen/Qwen2.5-1.5B-Instruct`
+- `local/ibm-granite/granite-3.1-2b-instruct` (local models download from Hugging Face on first use, about 3 GB and 5 GB)
 - `groq/…` models, used if `GROQ_API_KEY` is set
 
 ## 3. The knowledge graph schema is unchanged
