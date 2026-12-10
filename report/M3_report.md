@@ -50,7 +50,17 @@ We support 10 question types with 4 metrics each, i.e. 4 *different* questions p
 
 - **Multi-hop:** 36 of the 40 cross 2 or more hops, e.g. `Result→Race→Season`, `Result→Race→Circuit`, `PitStop→Driver←Result→Constructor`.
 - **Multi-entity:** 19 take more than one entity, e.g. driver + season, driver + circuit (+ before-year), two drivers (+ team), team + season or year range.
-- **New vs Milestone 2:** Milestone 2's five verification queries checked the loaded graph with single fixed lookups over `Result`, `Race`, `Driver` and `Constructor`. Even if all five map onto our result-based types (`race_result`, `driver_season_stats`, `driver_career`, `constructor_performance`, `driver_circuit_record`), the other **six** types use parts of the graph or reasoning those lookups did not: `teammate_h2h` (two drivers joined through a shared race and team), `qualifying_grid` (`Qualifying` nodes, grid gains), `pit_stops` (`PitStop` nodes), `circuit_info` (`AT_CIRCUIT` aggregates), `season_history` (`IN_SEASON`, team changes across seasons) and the reliability metric (`HAS_STATUS`). *Team check: confirm this against the five queries in the M2 report.*
+- **New vs Milestone 2:** each of Milestone 2's five verification queries maps onto one of our types:
+
+  | M2 query | Our type (metric) |
+  |---|---|
+  | 1. Driver points and wins in 2021 | `driver_season_stats` (points, wins) |
+  | 2. Constructor reliability 2014–2021 | `constructor_performance` (reliability) |
+  | 3. Hamilton vs Bottas as teammates | `teammate_h2h` (finished_ahead) |
+  | 4. Average finish at Monaco before 2020 | `driver_circuit_record` (starts, avg_finish, wins) |
+  | 5. Drivers who changed teams 2020→2021 | `season_history` (team_changes) |
+
+  The other **seven** of our 12 intents are new: `driver_career`, `race_result`, `circuit_info`, `qualifying_grid` (`Qualifying` nodes), `pit_stops` (`PitStop` nodes), `out_of_scope` and `podium_prediction` (the brief counts the last two among the ten). Even inside the five overlapping types, 12 of their 20 metrics are new (e.g. podiums, outqualified, shared-race points, constructor podiums, points leader, drivers and races per season). All M2 queries also had hard-coded ids and years, while every M3 template takes the extracted entities as parameters.
 
 | # | Question type (intent) | Metric | Entities needed | Hops | Example phrasing | Result of the template |
 |---|---|---|---|---|---|---|
