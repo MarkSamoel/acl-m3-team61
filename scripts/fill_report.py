@@ -62,8 +62,18 @@ def rater_note() -> str:
     lines = [f"Items: {len(r)} ({r.model.nunique()} models × 40 questions). Automatic causal-language flag "
              "on grounded answers: " + ", ".join(f"{m.split('/')[-1]} {v}%" for m, v in auto.items()) + "."]
     if filled:
-        g = r.groupby("model")[["rater1_fluency_1to5", "rater2_fluency_1to5"]].mean().round(2)
-        lines.append("\n" + _md(g.reset_index()))
+        g = r.groupby("model")[["rater1_fluency_1to5", "rater2_fluency_1to5"]].mean()
+        g["mean of both"] = g.mean(axis=1)
+        g = g.round(2).sort_values("mean of both", ascending=False).reset_index()
+        g["model"] = g["model"].str.split("/").str[-1]
+        lines.append("\n" + _md(g))
+        a, b = r["rater1_fluency_1to5"], r["rater2_fluency_1to5"]
+        both = a.notna() & b.notna()
+        if both.any():
+            lines.append(f"\nInter-rater agreement on {both.sum()} items: identical score on "
+                         f"{(a[both] == b[both]).mean() * 100:.0f} %, never more than "
+                         f"{int((a[both] - b[both]).abs().max())} point apart, Pearson r = {a[both].corr(b[both]):.2f}. "
+                         f"Rater 2 was stricter on average ({b[both].mean():.2f} vs {a[both].mean():.2f}).")
     else:
         lines.append("Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1to5`, "
                      "`rater2_fluency_1to5`), then rerun this script.")

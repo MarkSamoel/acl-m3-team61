@@ -264,8 +264,17 @@ Same comparison on a second model (Granite 2B), same rows, task v2:
 
 <!-- RATER_NOTE -->
 Items: 120 (3 models × 40 questions). Automatic causal-language flag on grounded answers: Qwen2.5-1.5B-Instruct 40.0%, granite-3.1-2b-instruct 15.0%, nemotron-3-ultra-550b-a55b:free 60.0%.
-Fluency scores: **to be filled in by the two raters** (columns `rater1_fluency_1to5`, `rater2_fluency_1to5`), then rerun this script.
+
+| model | rater1_fluency_1to5 | rater2_fluency_1to5 | mean of both |
+|---|---|---|---|
+| nemotron-3-ultra-550b-a55b:free | 3.98 | 3.85 | 3.91 |
+| granite-3.1-2b-instruct | 4.08 | 3.72 | 3.9 |
+| Qwen2.5-1.5B-Instruct | 3.72 | 3.45 | 3.59 |
+
+Inter-rater agreement on 120 items: identical score on 67 %, never more than 1 point apart, Pearson r = 0.78. Rater 2 was stricter on average (3.67 vs 3.92).
 <!-- /RATER_NOTE -->
+
+**Reading the fluency scores.** Both raters rank Qwen 1.5B lowest (3.59). Nemotron (3.91) and Granite (3.90) are tied, so Nemotron's clear lead in correctness and refusal (§5.2) does not show up as higher fluency; its answers are also about four times longer (230 vs 57 output tokens). Fluency and factual quality are therefore separate axes, which is why the sheet is reported next to the automatic metrics rather than instead of them. The raters scored in Excel, which displayed accented names and curly quotes in 15 of the 120 answers with encoding errors (e.g. "RÃ¤ikkÃ¶nen"); the scores were merged back by item id into the correctly encoded CSV.
 
 ## 6. Podium prediction explainer (Member 2 / Member 3)
 - **Input from chat:** "Predict Norris at the 2024 Miami Grand Prix starting P5" is routed to `podium_prediction`. The prediction view opens pre-filled: grid = 5 is marked *from your message*, values from earlier races are plain, and defaults are **grey**. Every value is editable before pressing **Predict**.
